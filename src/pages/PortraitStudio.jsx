@@ -66,8 +66,9 @@ const experiences = [
         duration: 'Three hours',
         summary: 'The classic studio experience. Directed portraits and a crisp print for every group, presented in our signature folio.',
         features: [
+            'Two attendants',
             'Unlimited 4x6 prints, one per group',
-            'The Portrait Studio signature border',
+            'Optional custom logo or border',
             'The Portrait Studio signature folios',
         ],
     },
@@ -77,6 +78,7 @@ const experiences = [
         featured: true,
         summary: 'Our most elevated experience. Larger luster prints, a border and folio designed around your brand, and a wall of the evening’s portraits.',
         features: [
+            'Two attendants',
             '5x7 premium luster prints',
             'Custom border designed around your brand',
             'Folios branded to your event',
@@ -97,12 +99,28 @@ const experiences = [
 ];
 
 const included = [
-    'One curated print per group',
+    'Two attendants running your studio',
     'A professional photographer directing every portrait',
     'A lit portrait set with backdrop and studio lighting',
     'Prints made on site in under a minute',
     'Every portrait delivered to the host by private link',
     'Setup completed before your guests arrive',
+];
+
+const guestBookFeatures = [
+    'A second print of every group portrait, made for the book',
+    'A keepsake album with blank pages for messages',
+    'Prints finished with your names and event date',
+    'Guests sign beside their portrait as they leave the set',
+    'Pens, mounting and book styling handled by us',
+    'The finished book is yours at the end of the night',
+];
+
+const reserveSteps = [
+    'Send us your date, venue and guest count.',
+    'We confirm availability and your experience.',
+    'Your date is held once the agreement is signed.',
+    'Closer to the day, we finalize your border and folio.',
 ];
 
 const galleryPoints = [
@@ -116,7 +134,7 @@ const occasions = ['Galas', 'Corporate events', 'Brand activations', 'Weddings',
 const faqs = [
     {
         question: 'How much space is needed?',
-        answer: 'Roughly 3–4 metres of floor space for the backdrop, lighting, and a short queue.',
+        answer: 'About 10 ft by 10 ft near a power outlet, ideally close to the reception but out of the main walkway.',
     },
     {
         question: 'What do you need for power?',
@@ -125,6 +143,10 @@ const faqs = [
     {
         question: 'How long does setup take?',
         answer: 'About an hour. We arrive early so the studio is ready before your guests are.',
+    },
+    {
+        question: 'When during the evening does the studio run?',
+        answer: 'Three hours of studio time typically spans cocktail hour into the early reception, so guests visit while they mingle.',
     },
     {
         question: 'How many guests can you photograph?',
@@ -312,6 +334,10 @@ function InquiryForm({ experience, onExperienceChange }) {
                     ))}
                 </select>
             </label>
+            <label className="tps-check tps-field--full">
+                <input type="checkbox" name="guest_book" value="Yes" />
+                <span>Add the Photo Guest Book</span>
+            </label>
             <label className="tps-field tps-field--full">
                 <span>Tell us about your event</span>
                 <textarea name="message" rows="4" required></textarea>
@@ -484,6 +510,22 @@ export default function PortraitStudio() {
                             </ul>
                         </div>
 
+                        <article className="tps-addon tps-reveal" id="guest-book">
+                            <header className="tps-addon__head">
+                                <span className="tps-label">Add-on</span>
+                                <h3 className="tps-addon__title">The Photo Guest Book</h3>
+                                <span className="tps-addon__meta">Added to any experience</span>
+                            </header>
+                            <p className="tps-addon__summary">
+                                A guest book your guests actually want to sign. Every portrait from the evening is printed a second time and placed in a keepsake album, and guests write their message right beside their own photo.
+                            </p>
+                            <ul>
+                                {guestBookFeatures.map(item => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </article>
+
                         <div className="tps-experiences__note tps-reveal">
                             <p>Every event is tailored. Inquire for availability and pricing.</p>
                             <span>Additional hours available on request.</span>
@@ -588,6 +630,18 @@ export default function PortraitStudio() {
                                 Tell us about your event and we&apos;ll be in touch with availability and a tailored proposal.
                             </p>
                         </header>
+
+                        <div className="tps-reserve tps-reveal">
+                            <h3 className="tps-label">Reserving your date</h3>
+                            <ol>
+                                {reserveSteps.map((step, index) => (
+                                    <li key={step}>
+                                        <span className="tps-reserve__num">{String(index + 1).padStart(2, '0')}</span>
+                                        {step}
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
 
                         <div className="tps-reveal">
                             <InquiryForm experience={experience} onExperienceChange={setExperience} />
