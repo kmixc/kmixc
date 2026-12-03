@@ -606,5 +606,94 @@
             "pas_normal_studios/16.jpg",
             "pas_normal_studios/17.jpg"
         ]
+    },
+    {
+        "id": "grindhouse",
+        "title": "Grindhouse",
+        "description": "Brand film and photography for Grindhouse Boxing Gym.",
+        "about": "Grindhouse Boxing Gym is built for people who want to work. From first-timers learning their stance to regulars who have been on the pads for years, the gym runs on effort, coaching, and a community that pushes each other. We came in to capture what a session there actually feels like, and to give the brand a library of film and photography that matches its energy.",
+        "approach": "We shot during real classes, staying close to the action on the pads, the heavy bags, and the conditioning floor, then pulled back for the details that give the space its character: well-worn gloves, framed fight photos, and the walls that set the tone. Fast cuts and tight framing carry the intensity, while the quieter moments between rounds show the people behind the grind.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1252483215?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "grindhouse/1.jpg",
+            "grindhouse/2.jpg",
+            "grindhouse/3.jpg",
+            "grindhouse/4.jpg",
+            "grindhouse/5.jpg",
+            "grindhouse/6.jpg",
+            "grindhouse/7.jpg",
+            "grindhouse/8.jpg",
+            "grindhouse/9.jpg",
+            "grindhouse/10.jpg",
+            "grindhouse/11.jpg",
+            "grindhouse/12.jpg",
+            "grindhouse/13.jpg",
+            "grindhouse/14.jpg",
+            "grindhouse/15.jpg",
+            "grindhouse/16.jpg",
+            "grindhouse/17.jpg",
+            "grindhouse/18.jpg"
+        ]
+    },
+    {
+        "id": "hyrox-toronto",
+        "title": "HYROX Toronto",
+        "metaLabel": "Event",
+        "description": "Event film from HYROX Toronto, the world series of fitness racing.",
+        "about": "HYROX is a fitness race built for everyone: eight runs broken up by eight workout stations, from sled pushes and rowing to wall balls and sandbag lunges. At HYROX Toronto, thousands of athletes filled the convention floor, from first-time racers to seasoned competitors, all chasing the same finish line. We were there to capture the intensity of the race and the energy of the crowd driving everyone home.",
+        "approach": "We moved with the race, staying low and close at the stations to feel the weight of every sled and wall ball, then lifting up for wide shots that show the scale of the floor. Fast cuts, tight framing, and moments of real emotion between the stations carry the pace of the day, so the film feels the way the race does: relentless, loud, and shared.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1252493346?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "hyrox/1.jpg",
+            "hyrox/2.jpg",
+            "hyrox/3.jpg",
+            "hyrox/4.jpg",
+            "hyrox/5.jpg",
+            "hyrox/6.jpg",
+            "hyrox/7.jpg",
+            "hyrox/8.jpg",
+            "hyrox/9.jpg",
+            "hyrox/10.jpg",
+            "hyrox/11.jpg",
+            "hyrox/12.jpg",
+            "hyrox/13.jpg",
+            "hyrox/14.jpg",
+            "hyrox/15.jpg"
+        ]
+    },
+    {
+        "id": "l5-health",
+        "title": "L5 Health & Fitness",
+        "spec": true,
+        "description": "Brand film for L5 Health & Fitness.",
+        "about": "L5 Health & Fitness has been building a community around hard work since 2014. \"I can. I will.\" is painted on the wall, and every class lives up to it: bikes, ski ergs, wall balls, sandbags, and runs out the garage door and around the block. We set out to capture what a session there actually feels like, from the first warm-up to the last rep.",
+        "approach": "We filmed a real class from start to finish, moving between the conditioning machines, the floor, and the outdoor runs to keep the pace of the workout in the edit. Tight shots on faces and effort sit next to wide frames of the whole room working together, so the film shows both the grind of the individual and the energy of the group.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1252493272?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "l5_health/1.jpg",
+            "l5_health/2.jpg",
+            "l5_health/3.jpg",
+            "l5_health/4.jpg",
+            "l5_health/5.jpg",
+            "l5_health/6.jpg",
+            "l5_health/7.jpg",
+            "l5_health/8.jpg",
+            "l5_health/9.jpg",
+            "l5_health/10.jpg",
+            "l5_health/11.jpg",
+            "l5_health/12.jpg",
+            "l5_health/13.jpg",
+            "l5_health/14.jpg",
+            "l5_health/15.jpg"
+        ]
     }
 ]

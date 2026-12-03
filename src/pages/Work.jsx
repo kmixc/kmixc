@@ -27,7 +27,25 @@ import LawrenceImg from '../img/work_thumbs/Dental_5.webp'
 import DoorsImg from '../img/work_thumbs/thedoorsltd1.webp'
 import FinkleImg from '../img/work_thumbs/Finkle.webp'
 import ShipImg from '../img/work_thumbs/shipandzach14.webp'
+import NboImg from '../img/work_thumbs/nbo-cover.webp'
+import RwbImg from '../img/work_thumbs/rwb-cover.webp'
 import PasNormalImg from '../img/work_thumbs/pasnormalstudios-cover.webp'
+import GrindhouseImg from '../img/work_thumbs/grindhouse-cover.webp'
+import HyroxImg from '../img/work_thumbs/hyrox-cover.webp'
+import L5Img from '../img/work_thumbs/l5health-cover.webp'
+
+//EXTRA HERO STILLS (newest projects get more screen time in the drifting rows)
+import HeroPns1 from '../img/work_thumbs/hero/pns-1.webp'
+import HeroPns7 from '../img/work_thumbs/hero/pns-7.webp'
+import HeroPns15 from '../img/work_thumbs/hero/pns-15.webp'
+import HeroGh4 from '../img/work_thumbs/hero/gh-4.webp'
+import HeroGh9 from '../img/work_thumbs/hero/gh-9.webp'
+import HeroGh13 from '../img/work_thumbs/hero/gh-13.webp'
+import HeroHy6 from '../img/work_thumbs/hero/hy-6.webp'
+import HeroHy9 from '../img/work_thumbs/hero/hy-9.webp'
+import HeroL5a from '../img/work_thumbs/hero/l5-1.webp'
+import HeroL5b from '../img/work_thumbs/hero/l5-8.webp'
+import HeroL5c from '../img/work_thumbs/hero/l5-11.webp'
 
 //FULL-SIZE POSTERS + CLIPS (best work)
 import PasNormalPoster from '../assets/img/projects/pas_normal_studios/4.jpg'
@@ -36,6 +54,13 @@ import YogaPoster from '../img/client_imgs/Yoga.jpg'
 import PasNormalVideo from '../img/videos/pasnormal_video.mp4'
 import MillworxVideo from '../img/videos/millworx_video.mp4'
 import YogaVideo from '../img/videos/pyc_video.mp4'
+import FpVideo from '../img/videos/fp_video.mp4'
+import LzVideo from '../img/videos/lzworldtour_video.mp4'
+import CgrVideo from '../img/videos/cgr_video_2.mp4'
+import NboVideo from '../img/videos/nbo_video.mp4'
+import FinkleVideo from '../img/videos/finkle_video.mp4'
+import GatVideo from '../img/videos/gat_video.mp4'
+import RwbVideo from '../img/videos/rwb_video.mp4'
 
 //COMPONENTS
 import Preloader from '../components/Preloader';
@@ -51,6 +76,51 @@ const CATEGORIES = [
     { key: "construction", label: "Construction" },
 ];
 
+// Bento rhythm: a big tile and a wide tile, then four small, then flipped.
+// The grid packs densely, so every block of eight fills four rows cleanly.
+// Clips that play on hover, as on the Projects page. Some are scaled up
+// slightly to crop the letterboxing baked into the export.
+const HOVER_VIDEOS = {
+    "/projects/pas-normal-studios": { src: PasNormalVideo },
+    "/projects/facility-plus": { src: FpVideo },
+    "/projects/national-bank-open": { src: NboVideo },
+    "/projects/custom-glass-railings": { src: CgrVideo },
+    "/projects/millworx": { src: MillworxVideo },
+    "/projects/lz-world-tour": { src: LzVideo },
+    "/projects/power-yoga-canada": { src: YogaVideo },
+    "/projects/finkle-street-tap-&-grill": { src: FinkleVideo, scale: 1.1 },
+    "/projects/slammedenuff-sevierville-2024": { src: GatVideo, scale: 1.1 },
+    "/projects/rwb-kansha": { src: RwbVideo, scale: 1.25 },
+};
+
+const playHoverVideo = (e) => {
+    const video = e.currentTarget.querySelector('video');
+    if (video) video._play = video.play().catch(() => { });
+};
+
+const stopHoverVideo = (e) => {
+    const video = e.currentTarget.querySelector('video');
+    if (!video) return;
+    Promise.resolve(video._play).then(() => {
+        video.pause();
+        video.currentTime = 0;
+    });
+};
+
+const BENTO = ['is-big', 'is-wide', '', '', '', '', 'is-big', 'is-wide'];
+
+const BENTO_CELLS = { 'is-big': 4, 'is-wide': 2, '': 1 };
+
+// How many columns the closing card spans so the last row ends flush,
+// on the 4-column desktop grid and the 2-column phone grid.
+const ctaSpans = (count) => {
+    let cells = 0;
+    for (let i = 0; i < count; i++) cells += BENTO_CELLS[BENTO[i % BENTO.length]];
+    const desktop = cells % 4 === 0 ? 4 : 4 - (cells % 4);
+    const phone = cells % 2 === 0 ? 2 : 1;
+    return { "--cta-span": desktop, "--cta-span-sm": phone };
+};
+
 const CATEGORY_LABEL = {
     commercial: "Commercial",
     events: "Event",
@@ -59,30 +129,36 @@ const CATEGORY_LABEL = {
 };
 
 const allProjects = [
-    { id: 25, title: "Pas Normal Studios", img: PasNormalImg, category: "commercial", route: "/projects/pas-normal-studios" },
-    { id: 1, title: "Millworx", img: MillworxImg, category: "construction", route: "/projects/millworx" },
-    { id: 2, title: "LZ World Tour", img: LzImg, category: "events", route: "/projects/lz-world-tour" },
-    { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 4, title: "Facility Plus", img: FacilityImg, category: "events", route: "/projects/facility-plus" },
+    { id: 29, title: "National Bank Open", img: NboImg, category: "events", route: "/projects/national-bank-open" },
+    { id: 27, title: "HYROX Toronto", img: HyroxImg, category: "events", route: "/projects/hyrox-toronto" },
+    { id: 30, title: "RWB Kansha", img: RwbImg, category: "commercial", route: "/projects/rwb-kansha" },
+    { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
+    { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
+    { id: 25, title: "Pas Normal Studios", img: PasNormalImg, category: "commercial", route: "/projects/pas-normal-studios" },
+    { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
+    { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
+    { id: 2, title: "LZ World Tour", img: LzImg, category: "events", route: "/projects/lz-world-tour" },
     { id: 5, title: "Power Yoga Canada", img: YogaImg, category: "commercial", route: "/projects/power-yoga-canada" },
     { id: 6, title: "Tommy & Victoria", img: TommyImg, category: "weddings", route: "/projects/tommy-&-victoria" },
     { id: 7, title: "Mike & Brittany", img: MikeImg, category: "weddings", route: "/projects/mike-&-brittany" },
+    { id: 16, title: "Finkle Street Tap & Grill", img: FinkleImg, category: "commercial", route: "/projects/finkle-street-tap-&-grill" },
+    { id: 17, title: "Slammedenuff Sevierville", img: SlammedImg, category: "events", route: "/projects/slammedenuff-sevierville-2024" },
+    { id: 20, title: "Lululemon Madness", img: LululemonImg, category: "events", route: "/projects/lululemon-madness" },
+    { id: 22, title: "Chamber of Commerce", img: ChamberImg, category: "events", route: "/projects/chamber-of-commerce" },
+    { id: 1, title: "Millworx", img: MillworxImg, category: "construction", route: "/projects/millworx" },
+    // Older work, kept at the end.
     { id: 8, title: "Janine & Lucas", img: JanineImg, category: "weddings", route: "/projects/janine-&-lucas" },
     { id: 9, title: "Roberto & Lorena", img: RobertoImg, category: "weddings", route: "/projects/roberto-&-lorena" },
-    { id: 10, title: "Luka Dental Care", img: LukaImg, category: "commercial", route: "/projects/luka-dental-care" },
     { id: 11, title: "Queen Street Dental", img: QueenImg, category: "commercial", route: "/projects/queen-street-dental" },
+    { id: 10, title: "Luka Dental Care", img: LukaImg, category: "commercial", route: "/projects/luka-dental-care" },
     { id: 12, title: "North York Dental", img: NorthYorkImg, category: "commercial", route: "/projects/north-york-dental" },
     { id: 13, title: "Waterloo Family Dental", img: WaterlooImg, category: "commercial", route: "/projects/waterloo-family-dental" },
     { id: 14, title: "Dentistry On Lawrence", img: LawrenceImg, category: "commercial", route: "/projects/dentistry-on-lawrence" },
-    { id: 16, title: "Finkle Street Tap & Grill", img: FinkleImg, category: "commercial", route: "/projects/finkle-street-tap-&-grill" },
-    { id: 17, title: "Slammedenuff Sevierville", img: SlammedImg, category: "events", route: "/projects/slammedenuff-sevierville-2024" },
     { id: 18, title: "The Doors Ltd", img: DoorsImg, category: "construction", route: "/projects/the-doors-ltd" },
     { id: 19, title: "Copernicus Lodge Galaxy Ball", img: CopernicusImg, category: "events", route: "/projects/copernicus-lodge-galaxy-ball" },
-    { id: 20, title: "Lululemon Madness", img: LululemonImg, category: "events", route: "/projects/lululemon-madness" },
     { id: 21, title: "JDRF Walk", img: JdrfImg, category: "events", route: "/projects/JDRF-walk" },
-    { id: 22, title: "Chamber of Commerce", img: ChamberImg, category: "events", route: "/projects/chamber-of-commerce" },
     { id: 23, title: "Brilliant Minded Women", img: BmwImg, category: "events", route: "/projects/brilliant-minded-women" },
-    { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
 ];
 
 // Best work: one large frame, then two side by side. Swap entries here to change the picks.
@@ -92,11 +168,55 @@ const BEST_WORK = [
     { title: "Power Yoga Canada", category: "commercial", route: "/projects/power-yoga-canada", poster: YogaPoster, video: YogaVideo },
 ];
 
+// Newest projects: their covers plus three extra stills each, spread evenly through the rows.
+const FEATURED_ROUTES = [
+    "/projects/pas-normal-studios",
+    "/projects/grindhouse",
+    "/projects/hyrox-toronto",
+    "/projects/l5-health",
+];
+const HERO_EXTRAS = [
+    { id: "pns-1", img: HeroPns1, route: "/projects/pas-normal-studios" },
+    { id: "gh-4", img: HeroGh4, route: "/projects/grindhouse" },
+    { id: "hy-9", img: HeroHy9, route: "/projects/hyrox-toronto" },
+    { id: "l5-1", img: HeroL5a, route: "/projects/l5-health" },
+    { id: "pns-7", img: HeroPns7, route: "/projects/pas-normal-studios" },
+    { id: "gh-9", img: HeroGh9, route: "/projects/grindhouse" },
+    { id: "l5-11", img: HeroL5c, route: "/projects/l5-health" },
+    { id: "pns-15", img: HeroPns15, route: "/projects/pas-normal-studios" },
+    { id: "gh-13", img: HeroGh13, route: "/projects/grindhouse" },
+    { id: "hy-6", img: HeroHy6, route: "/projects/hyrox-toronto" },
+    { id: "l5-8", img: HeroL5b, route: "/projects/l5-health" },
+];
+
+function buildHeroTiles() {
+    const featured = [
+        ...allProjects.filter(p => FEATURED_ROUTES.includes(p.route)),
+        ...HERO_EXTRAS,
+    ];
+    const rest = allProjects.filter(p => !FEATURED_ROUTES.includes(p.route));
+    // The first two tiles of every row (six in all) are featured, so the first
+    // screen leads with the newest work. The rest of the featured tiles are then
+    // spread evenly among the older projects.
+    const LEAD = 6;
+    const tiles = featured.slice(0, LEAD);
+    const remaining = featured.slice(LEAD);
+    const total = remaining.length + rest.length;
+    let f = 0, r = 0;
+    for (let i = 0; i < total; i++) {
+        const wantFeatured = Math.floor((i * remaining.length) / total) >= f;
+        if ((wantFeatured && f < remaining.length) || r >= rest.length) tiles.push(remaining[f++]);
+        else tiles.push(rest[r++]);
+    }
+    return tiles;
+}
+const HERO_TILES = buildHeroTiles();
+
 // Hero rows: every project, split across three rows that drift in alternating directions.
 const HERO_ROWS = [
-    { speed: -22, items: allProjects.filter((_, i) => i % 3 === 0) },
-    { speed: 16, items: allProjects.filter((_, i) => i % 3 === 1) },
-    { speed: -28, items: allProjects.filter((_, i) => i % 3 === 2) },
+    { speed: -22, items: HERO_TILES.filter((_, i) => i % 3 === 0) },
+    { speed: 16, items: HERO_TILES.filter((_, i) => i % 3 === 1) },
+    { speed: -28, items: HERO_TILES.filter((_, i) => i % 3 === 2) },
 ];
 const TILE_RATIOS = [1, 1.55, 1.2, 0.8, 1.78, 1.3];
 
@@ -120,7 +240,8 @@ function WorkHero() {
         const state = rows.map((row, i) => ({
             row,
             speed: HERO_ROWS[i].speed,
-            x: HERO_ROWS[i].speed > 0 ? -row.scrollWidth / 4 : 0,
+            // Rows moving right start one copy in, so every row opens on its first tiles.
+            x: HERO_ROWS[i].speed > 0 ? -row.scrollWidth / 2 : 0,
             v: HERO_ROWS[i].speed,
         }));
 
@@ -330,11 +451,25 @@ export default function Work() {
                         <a
                             key={project.id}
                             href={project.route}
-                            className="work-item"
+                            className={`work-item ${BENTO[i % BENTO.length]}`.trim()}
+                            onMouseEnter={playHoverVideo}
+                            onMouseLeave={stopHoverVideo}
                             style={{ "--i": Math.min(i, 8) }}
                         >
                             <div className="work-item-media">
                                 <img src={project.img} alt={project.title} loading="lazy" decoding="async" />
+                                {HOVER_VIDEOS[project.route] && (
+                                    <video
+                                        className="work-item-video"
+                                        src={HOVER_VIDEOS[project.route].src}
+                                        style={{ "--scale": HOVER_VIDEOS[project.route].scale || 1 }}
+                                        muted
+                                        loop
+                                        playsInline
+                                        preload="none"
+                                        aria-hidden="true"
+                                    />
+                                )}
                             </div>
                             <div className="work-item-info">
                                 <h3>{project.title}</h3>
@@ -342,6 +477,11 @@ export default function Work() {
                             </div>
                         </a>
                     ))}
+                    <a href="/contact" className="work-item work-item-cta" style={{ "--i": Math.min(filtered.length, 8), ...ctaSpans(filtered.length) }}>
+                        <span className="work-cta-kicker">Your project next</span>
+                        <span className="work-cta-title">Let's make<br />something.</span>
+                        <span className="work-cta-link">Get in touch <span aria-hidden="true">→</span></span>
+                    </a>
                 </div>
             </section>
 
