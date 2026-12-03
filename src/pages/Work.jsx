@@ -63,6 +63,8 @@ import GatVideo from '../img/videos/gat_video.mp4'
 import RwbVideo from '../img/videos/rwb_video.mp4'
 import GrindhouseVideo from '../img/videos/grindhouse_video.mp4'
 import HyroxVideo from '../img/videos/hyrox_video.mp4'
+import L5Video from '../img/videos/l5_video.mp4'
+import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
 import Preloader from '../components/Preloader';
@@ -95,6 +97,8 @@ const HOVER_VIDEOS = {
     "/projects/rwb-kansha": { src: RwbVideo, scale: 1.25 },
     "/projects/grindhouse": { src: GrindhouseVideo },
     "/projects/hyrox-toronto": { src: HyroxVideo },
+    "/projects/l5-health": { src: L5Video },
+    "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 
 const playHoverVideo = (e) => {
@@ -137,9 +141,9 @@ const allProjects = [
     { id: 29, title: "National Bank Open", img: NboImg, category: "events", route: "/projects/national-bank-open" },
     { id: 27, title: "HYROX Toronto", img: HyroxImg, category: "events", route: "/projects/hyrox-toronto" },
     { id: 30, title: "RWB Kansha", img: RwbImg, category: "commercial", route: "/projects/rwb-kansha" },
-    { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
-    { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
     { id: 25, title: "Pas Normal Studios", img: PasNormalImg, category: "commercial", route: "/projects/pas-normal-studios" },
+    { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
+    { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
     { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
     { id: 2, title: "LZ World Tour", img: LzImg, category: "events", route: "/projects/lz-world-tour" },
@@ -466,7 +470,7 @@ export default function Work() {
                                     <video
                                         className="work-item-video"
                                         src={HOVER_VIDEOS[project.route].src}
-                                        style={{ "--scale": HOVER_VIDEOS[project.route].scale || 1 }}
+                                        style={{ "--scale": HOVER_VIDEOS[project.route].scale || 1, objectPosition: HOVER_VIDEOS[project.route].position }}
                                         muted
                                         loop
                                         playsInline
