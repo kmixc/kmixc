@@ -61,6 +61,8 @@ import NboVideo from '../img/videos/nbo_video.mp4'
 import FinkleVideo from '../img/videos/finkle_video.mp4'
 import GatVideo from '../img/videos/gat_video.mp4'
 import RwbVideo from '../img/videos/rwb_video.mp4'
+import GrindhouseVideo from '../img/videos/grindhouse_video.mp4'
+import HyroxVideo from '../img/videos/hyrox_video.mp4'
 
 //COMPONENTS
 import Preloader from '../components/Preloader';
@@ -91,6 +93,8 @@ const HOVER_VIDEOS = {
     "/projects/finkle-street-tap-&-grill": { src: FinkleVideo, scale: 1.1 },
     "/projects/slammedenuff-sevierville-2024": { src: GatVideo, scale: 1.1 },
     "/projects/rwb-kansha": { src: RwbVideo, scale: 1.25 },
+    "/projects/grindhouse": { src: GrindhouseVideo },
+    "/projects/hyrox-toronto": { src: HyroxVideo },
 };
 
 const playHoverVideo = (e) => {
