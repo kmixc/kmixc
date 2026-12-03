@@ -577,5 +577,34 @@
             "slammedenuff/slammedenuff10.jpg",
             "slammedenuff/slammedenuff11.jpg"
         ]
+    },
+    {
+        "id": "pas-normal-studios",
+        "title": "Pas Normal Studios",
+        "spec": true,
+        "description": "A cycling spec ad made for Pas Normal Studios.",
+        "about": "Pas Normal Studios makes some of the most considered cycling apparel in the world, and their films feel the same way: fast, stylish, and a little restless. This is a self-initiated spec ad, made to imagine what a Pas Normal spot could look like on the streets of Toronto. One rider, one bike, and a city that never quite stands still.",
+        "approach": "We shot it like a short, fast edit. Panning shots at street level keep the rider sharp against a blurred city, whip transitions push from one location to the next, and close details of the jersey and bike bring you in tight. Late-day light ties it all together, giving the whole piece the warm, cinematic feel the brand is known for.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1219066430?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "pas_normal_studios/1.jpg",
+            "pas_normal_studios/2.jpg",
+            "pas_normal_studios/3.jpg",
+            "pas_normal_studios/4.jpg",
+            "pas_normal_studios/5.jpg",
+            "pas_normal_studios/7.jpg",
+            "pas_normal_studios/8.jpg",
+            "pas_normal_studios/9.jpg",
+            "pas_normal_studios/10.jpg",
+            "pas_normal_studios/11.jpg",
+            "pas_normal_studios/13.jpg",
+            "pas_normal_studios/14.jpg",
+            "pas_normal_studios/15.jpg",
+            "pas_normal_studios/16.jpg",
+            "pas_normal_studios/17.jpg"
+        ]
     }
 ]

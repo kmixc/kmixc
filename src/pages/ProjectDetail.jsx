@@ -44,7 +44,7 @@ const ProjectDetail = () => {
                 {videos.length > 0 && (
                     <div className="media-section">
                         <div className="project-meta">
-                            <span className="project-meta-label">Client: <em>{project.title}</em></span>
+                            <span className="project-meta-label">{project.spec ? "Spec for" : "Client"}: <em>{project.title}</em></span>
                         </div>
                         <div className={`video-grid ${videos.length === 1 ? "single-video-grid" : ""}`.trim()}>
                             {videos.map((video, index) => (

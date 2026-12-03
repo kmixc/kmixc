@@ -1,245 +1,493 @@
-.work-header {
-    background-color: #F7F5F0;
-    text-align: center;
-    padding: 60px 20px 40px;
-    line-height: 1;
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap');
+
+/* ── Work page ──
+   Dark and cinematic: every project drifts across the hero, three best-work
+   films play below it, then the full archive sits behind a tab bar. */
+
+.work-page {
+    --work-bg: #111;
+    --work-ink: #F7F5F0;
+    --work-muted: rgba(247, 245, 240, 0.58);
+    --work-rule: rgba(247, 245, 240, 0.12);
+    --work-accent: #ff7000;
+    --work-pad: clamp(16px, 2.8vw, 40px);
+    --work-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--work-bg);
+    color: var(--work-ink);
+    font-family: "Inter Tight", "Arimo", sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-.work-header-sub {
-    color: #000;
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    margin-bottom: 10px;
-    opacity: 0.45;
+.work-page ::selection {
+    background: var(--work-accent);
+    color: #111;
 }
 
-.work-header-title {
-    color: #000;
-    font-size: clamp(5rem, 14vw, 14rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 0.9;
+.work-page a {
+    color: inherit;
+    text-decoration: none;
 }
 
-/* ── Category filter ── */
-
-.work-filter {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 36px;
-    padding: 28px 20px 36px;
-    background-color: #F7F5F0;
+.work-page a:focus-visible,
+.work-page button:focus-visible {
+    outline: 2px solid var(--work-accent);
+    outline-offset: 3px;
 }
 
-.work-filter button {
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 0 0 4px;
-    color: rgba(0, 0, 0, 0.4);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
+/* ── Hero: drifting rows ── */
+
+.work-hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--work-bg);
 }
 
-.work-filter button:hover {
-    color: #000;
-}
-
-.work-filter button.active {
-    color: #ff7000;
-    border-bottom-color: #ff7000;
-}
-
-/* Override shared Projects.css dark backgrounds */
-.projects-page .projects-section,
-.projects-page .projects {
-    background-color: #F7F5F0;
-}
-
-/* Cancel Projects.css mobile padding-top on the Work page only */
-.work-page .projects-section {
-    padding-top: 0;
-}
-
-/* ── Work grid ── */
-
-@keyframes workFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.work-grid {
-    animation: workFadeIn 0.35s ease both;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: clamp(200px, 30vw, 460px);
-    gap: 16px;
-    padding: 0 32px 48px;
-    background-color: #F7F5F0;
-}
-
-/* Alternating pattern every 4 cards:
-   row A: [wide: 4col] [narrow: 2col]
-   row B: [half: 3col]  [half: 3col]  */
-.work-card:nth-child(4n+1) {
-    grid-column: span 4;
-}
-
-.work-card:nth-child(4n+2) {
-    grid-column: span 2;
-}
-
-.work-card:nth-child(4n+3) {
-    grid-column: span 3;
-}
-
-.work-card:nth-child(4n+4) {
-    grid-column: span 3;
-}
-
-/* ── Work card ── */
-
-.work-card {
+.work-hero-rows {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    background-color: #F7F5F0;
-    overflow: hidden;
+    gap: 8px;
+    padding: 8px 0;
 }
 
-.work-card-media {
+.work-hero-row {
+    display: flex;
+    gap: 8px;
     flex: 1;
     min-height: 0;
-    overflow: hidden;
-    background: #e8e5e0;
+    width: max-content;
+    will-change: transform;
 }
 
-.work-card-media img {
+.work-hero-row:nth-child(2) {
+    flex: 1.5;
+}
+
+.work-hero-tile {
+    flex: none;
+    height: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1c1c1c;
+}
+
+.work-hero-tile img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.55s ease;
+    filter: brightness(0.72) saturate(0.95);
 }
 
-.work-card:hover .work-card-media img {
-    transform: scale(1.04);
+.work-hero-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+            rgba(17, 17, 17, 0.55) 0%,
+            rgba(17, 17, 17, 0) 20%,
+            rgba(17, 17, 17, 0) 55%,
+            rgba(17, 17, 17, 0.78) 100%);
 }
 
-.work-card-info {
-    flex-shrink: 0;
-    padding: 10px 6px 16px;
-}
-
-.work-card-meta {
+.work-hero-title {
+    position: absolute;
+    left: var(--work-pad);
+    right: var(--work-pad);
+    bottom: clamp(8px, 1.2vw, 18px);
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-}
-
-.work-card-category {
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.35);
-}
-
-.work-card-date {
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: rgba(0, 0, 0, 0.35);
-    white-space: nowrap;
-}
-
-.work-card-title {
-    font-size: clamp(0.85rem, 1.1vw, 1.05rem);
-    font-weight: 700;
-    color: #000;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-    margin: 0 0 3px;
-}
-
-.work-card-desc {
-    font-size: 0.72rem;
-    font-weight: 300;
-    color: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    gap: clamp(16px, 2vw, 28px);
     margin: 0;
+    color: #fff;
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 500;
+    font-size: clamp(56px, 11.5vw, 200px);
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    pointer-events: none;
+}
+
+.work-hero-word {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+}
+
+.work-hero-word > span {
+    display: block;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
+    animation: workRise 1.2s var(--work-ease) both;
+    animation-delay: var(--intro-delay, 0s);
+}
+
+.work-hero-word:last-child > span {
+    animation-delay: calc(var(--intro-delay, 0s) + 0.12s);
+}
+
+.work-hero-line {
+    flex: 1;
+    height: 2px;
+    background: #fff;
+    opacity: 0.85;
+    transform-origin: left center;
+    animation: workDraw 1.1s var(--work-ease) both;
+    animation-delay: calc(var(--intro-delay, 0s) + 0.25s);
+}
+
+@keyframes workRise {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes workDraw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* ── Best work ── */
+
+.best-work {
+    padding: clamp(96px, 10vw, 150px) var(--work-pad) 0;
+}
+
+.best-work-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: clamp(28px, 3.4vw, 48px);
+}
+
+.best-work-head h2 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(40px, 4.4vw, 68px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--work-ink);
+}
+
+.best-work-head p {
+    justify-self: end;
+    max-width: 420px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--work-muted);
+}
+
+.best-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1c1c1c;
+    height: clamp(420px, 56vw, 820px);
+    clip-path: inset(12% 0 0 0 round 4px);
+    transition: clip-path 1.4s var(--work-ease);
+}
+
+.best-frame.is-in {
+    clip-path: inset(0 0 0 0 round 4px);
+}
+
+.best-frame-media {
+    position: absolute;
+    inset: -7% 0;
+}
+
+.best-frame-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.82);
+    transform: scale(1.08);
+    transition: transform 1.8s var(--work-ease);
+}
+
+.best-frame.is-in .best-frame-media video {
+    transform: scale(1);
+}
+
+.best-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.best-frame-info {
+    position: absolute;
+    z-index: 1;
+    left: clamp(18px, 2.2vw, 32px);
+    right: clamp(18px, 2.2vw, 32px);
+    bottom: clamp(16px, 2vw, 28px);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.best-frame-info h3 {
+    margin: 0;
+    color: #fff;
+    font-weight: 300;
+    font-size: clamp(30px, 4vw, 62px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+
+.best-frame-info span {
+    flex: none;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.best-work-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.best-work-pair .best-frame {
+    height: clamp(320px, 36vw, 560px);
+}
+
+.best-work-pair .best-frame-info h3 {
+    font-size: clamp(26px, 2.8vw, 44px);
+}
+
+/* ── Tabs ── */
+
+.work-all {
+    padding-top: clamp(110px, 11vw, 170px);
+}
+
+.work-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--work-rule);
+    border-bottom: 1px solid var(--work-rule);
+    background: #141414;
+}
+
+.work-tabs button {
+    position: relative;
+    padding: 24px 8px;
+    border: 0;
+    background: none;
+    color: rgba(247, 245, 240, 0.5);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.work-tabs button + button {
+    border-left: 1px solid var(--work-rule);
+}
+
+.work-tabs button:hover {
+    color: var(--work-ink);
+}
+
+.work-tabs button.is-active {
+    color: var(--work-ink);
+    background: #1b1b1b;
+}
+
+.work-tabs button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--work-accent);
+    transform: scaleX(0);
+    transition: transform 0.6s var(--work-ease);
+}
+
+.work-tabs button.is-active::after {
+    transform: scaleX(1);
+}
+
+.work-tabs sup {
+    margin-left: 6px;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    color: var(--work-accent);
+}
+
+/* ── Project grid ── */
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(40px, 4vw, 60px) 18px;
+    padding: clamp(40px, 4vw, 60px) var(--work-pad) clamp(110px, 11vw, 160px);
+}
+
+.work-item {
+    display: block;
+    animation: workItemIn 0.9s var(--work-ease) both;
+    animation-delay: calc(var(--i, 0) * 0.05s);
+}
+
+@keyframes workItemIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+.work-item-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #1c1c1c;
+}
+
+.work-item-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.88);
+    transition: filter 0.6s var(--work-ease);
+}
+
+.work-item:hover .work-item-media img {
+    filter: brightness(1);
+}
+
+.work-item-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--work-rule);
+}
+
+.work-item-info h3 {
+    margin: 0;
+    font-weight: 400;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--work-ink);
+}
+
+.work-item-info span {
+    flex: none;
+    font-size: 13px;
+    color: var(--work-muted);
 }
 
 /* ── Responsive ── */
 
 @media (max-width: 1024px) {
     .work-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: clamp(180px, 35vw, 360px);
-        padding: 0 24px 40px;
-    }
-
-    .work-card:nth-child(4n+1) {
-        grid-column: span 3;
-    }
-
-    .work-card:nth-child(4n+2) {
-        grid-column: span 1;
-    }
-
-    .work-card:nth-child(4n+3) {
-        grid-column: span 2;
-    }
-
-    .work-card:nth-child(4n+4) {
-        grid-column: span 2;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    /* Clear the fixed navbar */
-    .work-header {
-        padding: 130px 20px 12px;
+    .work-hero {
+        height: 82svh;
+        min-height: 520px;
     }
 
-    /* Pull filters up toward the title, tighten gap down to the grid */
-    .work-filter {
-        padding: 16px 20px 24px;
+    /* Two rows read better on a phone */
+    .work-hero-row:nth-child(3) {
+        display: none;
+    }
+
+    .work-hero-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        font-size: clamp(64px, 21vw, 120px);
+    }
+
+    .work-hero-line {
+        display: none;
+    }
+
+    .best-work-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .best-work-head p {
+        justify-self: start;
+    }
+
+    .best-frame {
+        height: 62vw;
+        min-height: 260px;
+    }
+
+    .best-work-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .best-work-pair .best-frame {
+        height: 62vw;
+        min-height: 260px;
+    }
+
+    .work-tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .work-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .work-tabs button {
+        flex: none;
+        padding: 18px 20px;
+        font-size: 12px;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
     .work-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: clamp(240px, 68vw, 360px);
-        padding: 0 16px 32px;
-        gap: 20px;
+    }
+}
+
+/* ── Reduced motion: everything visible, nothing drifting ── */
+
+@media (prefers-reduced-motion: reduce) {
+    .work-hero-word > span,
+    .work-hero-line,
+    .work-item {
+        animation: none;
     }
 
-    .work-card:nth-child(4n+1),
-    .work-card:nth-child(4n+2),
-    .work-card:nth-child(4n+3),
-    .work-card:nth-child(4n+4) {
-        grid-column: span 1;
+    .best-frame {
+        clip-path: none;
+        transition: none;
     }
 
-    .work-filter {
-        gap: 6px 24px;
+    .best-frame-media video {
+        transform: none;
+        transition: none;
     }
 }
