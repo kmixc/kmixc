@@ -3,36 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import '../css/Work.css'
 
-//IMAGES (lightweight copies, used for the moving hero and the project grid)
-import MillworxImg from '../img/work_thumbs/Millworx-1.webp'
-import LzImg from '../img/work_thumbs/Event-3.webp'
-import YogaImg from '../img/work_thumbs/Yoga.webp'
-import FacilityImg from '../img/work_thumbs/Event.webp'
-import CopernicusImg from '../img/work_thumbs/Event-4.webp'
-import JdrfImg from '../img/work_thumbs/Event-5.webp'
-import LululemonImg from '../img/work_thumbs/Event-6.webp'
-import SlammedImg from '../img/work_thumbs/Event-7.webp'
-import ChamberImg from '../img/work_thumbs/chamberofcommerce1.webp'
-import BmwImg from '../img/work_thumbs/brilliantmindedwomen11.webp'
-import CgrImg from '../img/work_thumbs/cgr_cover.webp'
-import TommyImg from '../img/work_thumbs/Special_Event_1.webp'
-import MikeImg from '../img/work_thumbs/Special_Event_2.webp'
-import JanineImg from '../img/work_thumbs/Special_Event_3.webp'
-import RobertoImg from '../img/work_thumbs/Special_Event_4.webp'
-import QueenImg from '../img/work_thumbs/Dental_1.webp'
-import NorthYorkImg from '../img/work_thumbs/Dental_2.webp'
-import LukaImg from '../img/work_thumbs/Dental_3.webp'
-import WaterlooImg from '../img/work_thumbs/Dental_4.webp'
-import LawrenceImg from '../img/work_thumbs/Dental_5.webp'
-import DoorsImg from '../img/work_thumbs/thedoorsltd1.webp'
-import FinkleImg from '../img/work_thumbs/Finkle.webp'
-import ShipImg from '../img/work_thumbs/shipandzach14.webp'
-import NboImg from '../img/work_thumbs/nbo-cover.webp'
-import RwbImg from '../img/work_thumbs/rwb-cover.webp'
-import PasNormalImg from '../img/work_thumbs/pasnormalstudios-cover.webp'
-import GrindhouseImg from '../img/work_thumbs/grindhouse-cover.webp'
-import HyroxImg from '../img/work_thumbs/hyrox-cover.webp'
-import L5Img from '../img/work_thumbs/l5health-cover.webp'
+import { allProjects, CATEGORY_LABEL } from '../data/workProjects';
 
 //EXTRA HERO STILLS (newest projects get more screen time in the drifting rows)
 import HeroPns1 from '../img/work_thumbs/hero/pns-1.webp'
@@ -129,45 +100,6 @@ const ctaSpans = (count) => {
     return { "--cta-span": desktop, "--cta-span-sm": phone };
 };
 
-const CATEGORY_LABEL = {
-    commercial: "Commercial",
-    events: "Event",
-    weddings: "Wedding",
-    construction: "Construction",
-};
-
-const allProjects = [
-    { id: 4, title: "Facility Plus", img: FacilityImg, category: "events", route: "/projects/facility-plus" },
-    { id: 29, title: "National Bank Open", img: NboImg, category: "events", route: "/projects/national-bank-open" },
-    { id: 27, title: "HYROX Toronto", img: HyroxImg, category: "events", route: "/projects/hyrox-toronto" },
-    { id: 30, title: "RWB Kansha", img: RwbImg, category: "commercial", route: "/projects/rwb-kansha" },
-    { id: 25, title: "Pas Normal Studios", img: PasNormalImg, category: "commercial", route: "/projects/pas-normal-studios" },
-    { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
-    { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
-    { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
-    { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
-    { id: 2, title: "LZ World Tour", img: LzImg, category: "events", route: "/projects/lz-world-tour" },
-    { id: 5, title: "Power Yoga Canada", img: YogaImg, category: "commercial", route: "/projects/power-yoga-canada" },
-    { id: 6, title: "Tommy & Victoria", img: TommyImg, category: "weddings", route: "/projects/tommy-&-victoria" },
-    { id: 7, title: "Mike & Brittany", img: MikeImg, category: "weddings", route: "/projects/mike-&-brittany" },
-    { id: 16, title: "Finkle Street Tap & Grill", img: FinkleImg, category: "commercial", route: "/projects/finkle-street-tap-&-grill" },
-    { id: 17, title: "Slammedenuff Sevierville", img: SlammedImg, category: "events", route: "/projects/slammedenuff-sevierville-2024" },
-    { id: 20, title: "Lululemon Madness", img: LululemonImg, category: "events", route: "/projects/lululemon-madness" },
-    { id: 22, title: "Chamber of Commerce", img: ChamberImg, category: "events", route: "/projects/chamber-of-commerce" },
-    { id: 1, title: "Millworx", img: MillworxImg, category: "construction", route: "/projects/millworx" },
-    // Older work, kept at the end.
-    { id: 8, title: "Janine & Lucas", img: JanineImg, category: "weddings", route: "/projects/janine-&-lucas" },
-    { id: 9, title: "Roberto & Lorena", img: RobertoImg, category: "weddings", route: "/projects/roberto-&-lorena" },
-    { id: 11, title: "Queen Street Dental", img: QueenImg, category: "commercial", route: "/projects/queen-street-dental" },
-    { id: 10, title: "Luka Dental Care", img: LukaImg, category: "commercial", route: "/projects/luka-dental-care" },
-    { id: 12, title: "North York Dental", img: NorthYorkImg, category: "commercial", route: "/projects/north-york-dental" },
-    { id: 13, title: "Waterloo Family Dental", img: WaterlooImg, category: "commercial", route: "/projects/waterloo-family-dental" },
-    { id: 14, title: "Dentistry On Lawrence", img: LawrenceImg, category: "commercial", route: "/projects/dentistry-on-lawrence" },
-    { id: 18, title: "The Doors Ltd", img: DoorsImg, category: "construction", route: "/projects/the-doors-ltd" },
-    { id: 19, title: "Copernicus Lodge Galaxy Ball", img: CopernicusImg, category: "events", route: "/projects/copernicus-lodge-galaxy-ball" },
-    { id: 21, title: "JDRF Walk", img: JdrfImg, category: "events", route: "/projects/JDRF-walk" },
-    { id: 23, title: "Brilliant Minded Women", img: BmwImg, category: "events", route: "/projects/brilliant-minded-women" },
-];
 
 // Best work: one large frame, then two side by side. Swap entries here to change the picks.
 const BEST_WORK = [
