@@ -608,6 +608,34 @@
         ]
     },
     {
+        "id": "golf-spec",
+        "title": "Golf Spec",
+        "spec": true,
+        "metaLabel": "Spec",
+        "description": "A golf spec ad, made for fun.",
+        "about": "A self-initiated spec ad, made for the love of the game. One golfer, one autumn round, and a course just starting to turn. We wanted to show the quiet parts of golf as much as the shots: the walk between holes, the light through the trees, and the focus right before the swing.",
+        "approach": "We mixed slow, wide frames of the course with tight details: the shoes over the ball, the club in the sand, the spray off a bunker shot. An aerial pull-back shows the shape of the hole, and quick cuts between the walk and the swing keep a short piece moving without losing the calm of a round.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1252795810?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "golf_spec/1.jpg",
+            "golf_spec/2.jpg",
+            "golf_spec/3.jpg",
+            "golf_spec/4.jpg",
+            "golf_spec/5.jpg",
+            "golf_spec/6.jpg",
+            "golf_spec/7.jpg",
+            "golf_spec/8.jpg",
+            "golf_spec/9.jpg",
+            "golf_spec/10.jpg",
+            "golf_spec/11.jpg",
+            "golf_spec/12.jpg",
+            "golf_spec/13.jpg"
+        ]
+    },
+    {
         "id": "grindhouse",
         "title": "Grindhouse",
         "description": "Brand film and photography for Grindhouse Boxing Gym.",
@@ -627,14 +655,12 @@
             "grindhouse/7.jpg",
             "grindhouse/8.jpg",
             "grindhouse/9.jpg",
-            "grindhouse/10.jpg",
             "grindhouse/11.jpg",
             "grindhouse/12.jpg",
             "grindhouse/13.jpg",
             "grindhouse/14.jpg",
             "grindhouse/15.jpg",
             "grindhouse/16.jpg",
-            "grindhouse/17.jpg",
             "grindhouse/18.jpg"
         ]
     },

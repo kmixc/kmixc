@@ -10,16 +10,14 @@ import Footer from "../components/Footer";
 const TYPE_BY_LABEL = {
     "Client": "Client work",
     "Spec for": "Spec ad",
+    "Spec": "Spec ad",
     "Event": "Event coverage",
 };
 
-// Films run full width. A tall one (narrower than 16:9, like 5:4) is capped
-// at 85% of the screen height and centred, so the whole frame fits on screen.
-const filmStyle = (ratio = "16 / 9") => {
-    const [w, h] = ratio.split("/").map(Number);
-    if (w / h >= 16 / 9) return { aspectRatio: ratio, width: "100%" };
-    return { aspectRatio: ratio, width: `min(100%, calc(85vh * ${w / h}))` };
-};
+// Films sit in a full-width 16:9 frame on desktop; a tall film (like 5:4)
+// shows Vimeo's black bars at the sides. On phones the frame takes the
+// film's own shape so the picture isn't tiny.
+const filmStyle = (ratio = "16 / 9") => ({ "--film-ratio": ratio });
 
 const ProjectDetail = () => {
     const { projectId } = useParams();
@@ -117,7 +115,7 @@ const ProjectDetail = () => {
                     <aside className="pd-aside">
                         <h2 className="pd-aside-title">{project.title}</h2>
                         {text}
-                        <Link to="/work" className="pd-all">All work <span aria-hidden="true">→</span></Link>
+                        <Link to="/projects" className="pd-all">All work <span aria-hidden="true">→</span></Link>
                     </aside>
                     <div className="pd-frames">
                         {images.map((item, index) => (

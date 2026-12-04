@@ -25,7 +25,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    pointer-events: auto;
+    pointer-events: none; /* only the logo and menu button catch clicks */
     padding: 10px;
 }
 
@@ -184,7 +184,7 @@
 .nav__linkInner {
     display: inline-block;
     position: relative;
-    font-family: "Arimo", serif;
+    font-family: "Inter Tight", sans-serif;
     font-size: clamp(2.6rem, 5.6vw, 4.8rem);
     font-weight: 500;
     line-height: 1.02;

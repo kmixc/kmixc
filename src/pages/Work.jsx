@@ -35,6 +35,7 @@ import RwbVideo from '../img/videos/rwb_video.mp4'
 import GrindhouseVideo from '../img/videos/grindhouse_video.mp4'
 import HyroxVideo from '../img/videos/hyrox_video.mp4'
 import L5Video from '../img/videos/l5_video.mp4'
+import GolfVideo from '../img/videos/golf_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -69,6 +70,7 @@ const HOVER_VIDEOS = {
     "/projects/grindhouse": { src: GrindhouseVideo },
     "/projects/hyrox-toronto": { src: HyroxVideo },
     "/projects/l5-health": { src: L5Video },
+    "/projects/golf-spec": { src: GolfVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 
@@ -349,7 +351,7 @@ export default function Work() {
 
             <section className="best-work" data-navbar-theme="light">
                 <div className="best-work-head">
-                    <h2>Best work</h2>
+                    <h2>Featured</h2>
                     <p>Three projects we'd show you first. Each one opens into the full film and stills.</p>
                 </div>
                 <BestWorkFrame project={BEST_WORK[0]} large />

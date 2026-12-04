@@ -38,7 +38,7 @@
 
 .social-studio__script {
     margin: 0;
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif;
+    font-family: "Playfair Display", serif;
     font-size: clamp(4rem, 7vw, 6.5rem);
     font-style: italic;
     line-height: 0.9;

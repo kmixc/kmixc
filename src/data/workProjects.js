@@ -30,6 +30,7 @@ import PasNormalImg from '../img/work_thumbs/pasnormalstudios-cover.webp'
 import GrindhouseImg from '../img/work_thumbs/grindhouse-cover.webp'
 import HyroxImg from '../img/work_thumbs/hyrox-cover.webp'
 import L5Img from '../img/work_thumbs/l5health-cover.webp'
+import GolfImg from '../img/work_thumbs/golf-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
@@ -44,6 +45,7 @@ export const allProjects = [
     { id: 27, title: "HYROX Toronto", img: HyroxImg, category: "events", route: "/projects/hyrox-toronto" },
     { id: 30, title: "RWB Kansha", img: RwbImg, category: "commercial", route: "/projects/rwb-kansha" },
     { id: 25, title: "Pas Normal Studios", img: PasNormalImg, category: "commercial", route: "/projects/pas-normal-studios" },
+    { id: 31, title: "Golf Spec", img: GolfImg, category: "commercial", route: "/projects/golf-spec" },
     { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
     { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },

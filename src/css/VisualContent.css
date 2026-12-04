@@ -163,7 +163,7 @@
 }
 
 .vc-hero__word--serif {
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif;
+    font-family: "Playfair Display", serif;
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.045em;
@@ -171,7 +171,7 @@
 }
 
 .vc-hero__word--serif .vc-hero__char {
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif !important;
+    font-family: "Playfair Display", serif !important;
     font-style: italic;
     font-weight: 400;
     margin-right: -0.01em;
@@ -331,7 +331,7 @@
 }
 
 .vc-showcase__title span {
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif;
+    font-family: "Playfair Display", serif;
     font-style: italic;
     font-weight: 400;
     text-transform: none;
@@ -556,7 +556,7 @@
 }
 
 .vc-services__title em {
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif;
+    font-family: "Playfair Display", serif;
     font-style: italic;
     font-weight: 400;
     color: var(--vc-accent);
@@ -757,7 +757,7 @@
 }
 
 .vc-cta__title em {
-    font-family: "IvyPresto Display", "Playfair Display", "Libre Baskerville", serif;
+    font-family: "Playfair Display", serif;
     font-style: italic;
     font-weight: 400;
     color: var(--vc-accent);

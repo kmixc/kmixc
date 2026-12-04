@@ -71,7 +71,10 @@
 
 .pd-film iframe {
     display: block;
+    /* As wide as the page, but never taller than the screen. */
+    width: min(100%, 1600px, calc(88vh * 16 / 9));
     margin: 0 auto;
+    aspect-ratio: 16 / 9;
     border: 0;
     border-radius: 14px;
     background: #000;
@@ -319,6 +322,11 @@
 /* ── Phones and small tablets: one column, nothing pinned ── */
 
 @media (max-width: 900px) {
+    .pd-film iframe {
+        width: 100%;
+        aspect-ratio: var(--film-ratio, 16 / 9);
+    }
+
     .pd-body--split,
     .pd-body--plain {
         grid-template-columns: 1fr;

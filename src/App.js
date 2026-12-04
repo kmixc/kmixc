@@ -1,6 +1,6 @@
 import './App.css';
 import { lazy, Suspense } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 //COMPONENTS
 import Navbar from './components/Navbar';
@@ -39,7 +39,9 @@ function App() {
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<About />} />
-          <Route path='/projects' element={<Projects />} />
+          <Route path='/projects' element={<Work />} />
+          {/* The old projects page, kept in case we need it again. */}
+          <Route path='/projects-old' element={<Projects />} />
           <Route path="/projects/:projectId" element={<ProjectDetail />} />
           <Route path='/services' element={<Services />} />
           <Route path='/visual-content' element={<VisualContent />} />
@@ -47,7 +49,7 @@ function App() {
           <Route path='/contact' element={<Contact />} />
           <Route path='/contactcard' element={<ContactCard />} />
           <Route path='/website-development' element={<WebsiteDevelopment />} />
-          <Route path='/work' element={<Work />} />
+          <Route path='/work' element={<Navigate to='/projects' replace />} />
           <Route path='/portraitstudio' element={<PortraitStudio />} />
           <Route path='/dist/redirect.html' element={<Redirect />} />
           <Route path='*' element={<NotFound />} />
