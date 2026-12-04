@@ -16,11 +16,9 @@
     min-height: 100vh;
 }
 
-.pd p,
-.pd h1,
-.pd h2,
-.pd dl,
-.pd dd {
+/* Reset only the page's own sections, at zero specificity, so the shared
+   footer inside .pd keeps its own spacing. */
+:where(.pd-head, .pd-body, .pd-next) :where(p, h1, h2, dl, dd) {
     margin: 0;
 }
 
@@ -39,7 +37,7 @@
 }
 
 .pd-title {
-    margin-top: 14px !important;
+    margin-top: 14px;
     font-size: clamp(56px, 9vw, 140px);
     font-weight: 300;
     letter-spacing: -0.045em;
@@ -50,7 +48,7 @@
 .pd-details {
     display: flex;
     gap: clamp(32px, 5vw, 72px);
-    margin-top: clamp(28px, 3vw, 44px) !important;
+    margin-top: clamp(28px, 3vw, 44px);
     padding-top: 18px;
     border-top: 1px solid var(--pd-rule);
 }
@@ -102,7 +100,7 @@
     font-weight: 300;
     letter-spacing: -0.035em;
     line-height: 1;
-    margin-bottom: 36px !important;
+    margin-bottom: 36px;
 }
 
 .pd-text-block + .pd-text-block {
@@ -112,7 +110,7 @@
 }
 
 .pd-label {
-    margin-bottom: 10px !important;
+    margin-bottom: 10px;
 }
 
 .pd-text {
@@ -171,6 +169,17 @@
     aspect-ratio: 21 / 9;
 }
 
+/* A last frame that would sit alone in its row runs full width instead. */
+.pd-frame:last-child:nth-child(5n + 1),
+.pd-frame:last-child:nth-child(5n + 3) {
+    grid-column: span 2;
+}
+
+.pd-frame:last-child:nth-child(5n + 1) img,
+.pd-frame:last-child:nth-child(5n + 3) img {
+    aspect-ratio: 21 / 9;
+}
+
 .pd-frame:hover img {
     transform: scale(1.03);
 }
@@ -212,7 +221,7 @@
 }
 
 .pd-next-title {
-    margin-top: 10px !important;
+    margin-top: 10px;
     font-size: clamp(40px, 6vw, 88px);
     font-weight: 300;
     letter-spacing: -0.04em;
@@ -338,11 +347,15 @@
         grid-template-columns: 1fr;
     }
 
-    .pd-frame:nth-child(5n) {
+    .pd-frame:nth-child(5n),
+    .pd-frame:last-child:nth-child(5n + 1),
+    .pd-frame:last-child:nth-child(5n + 3) {
         grid-column: auto;
     }
 
-    .pd-frame:nth-child(5n) img {
+    .pd-frame:nth-child(5n) img,
+    .pd-frame:last-child:nth-child(5n + 1) img,
+    .pd-frame:last-child:nth-child(5n + 3) img {
         aspect-ratio: 16 / 10;
     }
 
@@ -350,6 +363,14 @@
     .lightbox-next {
         font-size: 3rem;
         padding: 0 10px;
+    }
+}
+
+/* Short laptop screens: the text column could be taller than the window,
+   so it scrolls with the page instead of pinning. */
+@media (max-height: 760px) {
+    .pd-aside {
+        position: static;
     }
 }
 

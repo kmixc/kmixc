@@ -13,10 +13,11 @@ const TYPE_BY_LABEL = {
     "Event": "Event coverage",
 };
 
-// Films run full width, but a tall one (like 5:4) is capped at 85% of the
-// screen height and centred, so the whole frame fits without scrolling.
+// Films run full width. A tall one (narrower than 16:9, like 5:4) is capped
+// at 85% of the screen height and centred, so the whole frame fits on screen.
 const filmStyle = (ratio = "16 / 9") => {
     const [w, h] = ratio.split("/").map(Number);
+    if (w / h >= 16 / 9) return { aspectRatio: ratio, width: "100%" };
     return { aspectRatio: ratio, width: `min(100%, calc(85vh * ${w / h}))` };
 };
 
