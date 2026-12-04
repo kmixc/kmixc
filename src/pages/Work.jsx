@@ -303,15 +303,13 @@ function WorkHero() {
                     <div key={ri} className="work-hero-row" ref={(el) => (rowRefs.current[ri] = el)}>
                         {[0, 1].map((copy) =>
                             row.items.map((p, i) => (
-                                <a
+                                <div
                                     key={`${copy}-${p.id}`}
-                                    href={p.route}
-                                    tabIndex={-1}
                                     className="work-hero-tile"
                                     style={{ aspectRatio: TILE_RATIOS[(i + ri * 2) % TILE_RATIOS.length] }}
                                 >
-                                    <img src={p.img} alt="" decoding="async" />
-                                </a>
+                                    <img src={p.img} alt="" decoding="async" draggable="false" />
+                                </div>
                             ))
                         )}
                     </div>
