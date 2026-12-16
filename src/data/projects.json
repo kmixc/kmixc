@@ -553,7 +553,24 @@
         "videos": [
             "https://player.vimeo.com/video/1205130687?badge=0&autopause=0&player_id=0&app_id=58479"
         ],
-        "images": []
+        "images": [
+            "rwb_kansha/1.jpg",
+            "rwb_kansha/2.jpg",
+            "rwb_kansha/3.jpg",
+            "rwb_kansha/4.jpg",
+            "rwb_kansha/5.jpg",
+            "rwb_kansha/6.jpg",
+            "rwb_kansha/7.jpg",
+            "rwb_kansha/8.jpg",
+            "rwb_kansha/9.jpg",
+            "rwb_kansha/10.jpg",
+            "rwb_kansha/11.jpg",
+            "rwb_kansha/12.jpg",
+            "rwb_kansha/13.jpg",
+            "rwb_kansha/14.jpg",
+            "rwb_kansha/15.jpg",
+            "rwb_kansha/16.jpg"
+        ]
     },
     {
         "id": "slammedenuff-sevierville-2024",
@@ -636,6 +653,36 @@
         ]
     },
     {
+        "id": "last-lap",
+        "title": "Last Lap",
+        "spec": true,
+        "metaLabel": "Spec",
+        "description": "A running spec ad shot at the track.",
+        "about": "A self-initiated spec ad about the people who show up to run together. Three runners, one track, and a bright afternoon. We wanted it to feel like the best part of a training day: the push on the straights, the shoes hitting the line, and the moment everyone finally sits down.",
+        "approach": "We ran alongside the group with low tracking shots, then pulled back to wide frames that show the full curve of the track. Tight details of shoes and stride sit between the wides to keep the pace up, and the warm, saturated colour of the track carries the whole piece.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1255723081?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "track_running/1.jpg",
+            "track_running/2.jpg",
+            "track_running/3.jpg",
+            "track_running/4.jpg",
+            "track_running/5.jpg",
+            "track_running/6.jpg",
+            "track_running/7.jpg",
+            "track_running/8.jpg",
+            "track_running/9.jpg",
+            "track_running/10.jpg",
+            "track_running/11.jpg",
+            "track_running/12.jpg",
+            "track_running/13.jpg",
+            "track_running/14.jpg",
+            "track_running/15.jpg"
+        ]
+    },
+    {
         "id": "grindhouse",
         "title": "Grindhouse",
         "description": "Brand film and photography for Grindhouse Boxing Gym.",
@@ -662,6 +709,35 @@
             "grindhouse/15.jpg",
             "grindhouse/16.jpg",
             "grindhouse/18.jpg"
+        ]
+    },
+    {
+        "id": "hiteck-medical",
+        "title": "HiTeck Medical",
+        "description": "A product film for HiTeck Medical's dental instruments.",
+        "about": "HiTeck Medical makes dental and surgical instruments, from forceps and elevators to full cassette kits. They wanted their tools shown with the same precision they're made with: clean, detailed, and ready for the clinic.",
+        "approach": "We shot the instruments in a bright studio, moving slowly across the trays so the patterned lids and textured handles catch the light. Close detail shots sit beside wider frames of each kit, and photos from a working clinic show the tools in the hands that use them.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1255723351?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "hiteck_medical/1.jpg",
+            "hiteck_medical/2.jpg",
+            "hiteck_medical/3.jpg",
+            "hiteck_medical/4.jpg",
+            "hiteck_medical/5.jpg",
+            "hiteck_medical/6.jpg",
+            "hiteck_medical/7.jpg",
+            "hiteck_medical/8.jpg",
+            "hiteck_medical/9.jpg",
+            "hiteck_medical/10.jpg",
+            "hiteck_medical/11.jpg",
+            "hiteck_medical/12.jpg",
+            "hiteck_medical/13.jpg",
+            "hiteck_medical/14.jpg",
+            "hiteck_medical/15.jpg",
+            "hiteck_medical/16.jpg"
         ]
     },
     {

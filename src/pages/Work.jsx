@@ -36,6 +36,8 @@ import GrindhouseVideo from '../img/videos/grindhouse_video.mp4'
 import HyroxVideo from '../img/videos/hyrox_video.mp4'
 import L5Video from '../img/videos/l5_video.mp4'
 import GolfVideo from '../img/videos/golf_video.mp4'
+import RunningVideo from '../img/videos/running_video.mp4'
+import HiteckVideo from '../img/videos/hiteck_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -71,6 +73,8 @@ const HOVER_VIDEOS = {
     "/projects/hyrox-toronto": { src: HyroxVideo },
     "/projects/l5-health": { src: L5Video },
     "/projects/golf-spec": { src: GolfVideo },
+    "/projects/last-lap": { src: RunningVideo },
+    "/projects/hiteck-medical": { src: HiteckVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 
