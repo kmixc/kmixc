@@ -826,5 +826,59 @@
             "l5_health/14.jpg",
             "l5_health/15.jpg"
         ]
+    },
+    {
+        "id": "the-lab",
+        "title": "The Lab",
+        "metaLabel": "Social media management",
+        "description": "Ongoing social media management for The Lab, a sports injury and performance clinic.",
+        "about": "The Lab is a sports injury and performance clinic, with treatment rooms up front and a full training floor in the back. We run their social channels month to month, so the people who train there, and the teams that visit, see what goes on inside.",
+        "approach": "We run their Instagram and Facebook: short vertical edits like welcome videos, team sessions and talks from the staff, with captions styled for the feed. Photos of treatment, training and the space itself round out each month's posts.",
+        "reels": [
+            "the_lab/1.mp4",
+            "the_lab/2.mp4"
+        ],
+        "images": [
+            "the_lab/1.jpg",
+            "the_lab/2.jpg",
+            "the_lab/3.jpg",
+            "the_lab/4.jpg",
+            "the_lab/5.jpg",
+            "the_lab/6.jpg",
+            "the_lab/7.jpg",
+            "the_lab/8.jpg",
+            "the_lab/9.jpg",
+            "the_lab/10.jpg",
+            "the_lab/11.jpg",
+            "the_lab/12.jpg"
+        ]
+    },
+    {
+        "id": "odin",
+        "title": "ODIN",
+        "metaLabel": "Social content",
+        "description": "Event and social content for ODIN, the Ontario Dental Implant Network.",
+        "about": "ODIN, the Ontario Dental Implant Network, brings dentists together for study club nights, member case presentations and hands-on courses. We film their events and turn them into content for their social channels, so members who missed a night can see what they missed, and new dentists can see what joining looks like.",
+        "approach": "We cover each event as it happens: the talks, the hands-on work at the benches and the conversations in between. From that footage come short recap reels and member testimonials for the feed, plus photos of the speakers, the room and the sponsors.",
+        "reels": [
+            "odin/1.mp4",
+            "odin/2.mp4",
+            "odin/3.mp4",
+            "odin/4.mp4"
+        ],
+        "images": [
+            "odin/1.jpg",
+            "odin/2.jpg",
+            "odin/3.jpg",
+            "odin/4.jpg",
+            "odin/5.jpg",
+            "odin/6.jpg",
+            "odin/7.jpg",
+            "odin/8.jpg",
+            "odin/9.jpg",
+            "odin/10.jpg",
+            "odin/11.jpg",
+            "odin/12.jpg"
+        ]
     }
 ]

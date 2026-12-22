@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import '../css/Work.css'
 
-import { allProjects, CATEGORY_LABEL } from '../data/workProjects';
+import { allProjects, inCategory, categoryLabel } from '../data/workProjects';
 
 //EXTRA HERO STILLS (newest projects get more screen time in the drifting rows)
 import HeroPns1 from '../img/work_thumbs/hero/pns-1.webp'
@@ -53,6 +53,7 @@ const CATEGORIES = [
     { key: "events", label: "Events" },
     { key: "weddings", label: "Weddings" },
     { key: "construction", label: "Construction" },
+    { key: "social", label: "Social" },
 ];
 
 // Bento rhythm: a big tile and a wide tile, then four small, then flipped.
@@ -321,7 +322,7 @@ function BestWorkFrame({ project, large }) {
             </div>
             <div className="best-frame-info">
                 <h3>{project.title}</h3>
-                <span>{CATEGORY_LABEL[project.category]}</span>
+                <span>{categoryLabel(project)}</span>
             </div>
         </a>
     );
@@ -333,13 +334,13 @@ export default function Work() {
     const counts = CATEGORIES.reduce((acc, cat) => {
         acc[cat.key] = cat.key === "all"
             ? allProjects.length
-            : allProjects.filter(p => p.category === cat.key).length;
+            : allProjects.filter(p => inCategory(p, cat.key)).length;
         return acc;
     }, {});
 
     const filtered = activeCategory === "all"
         ? allProjects
-        : allProjects.filter(p => p.category === activeCategory);
+        : allProjects.filter(p => inCategory(p, activeCategory));
 
     // Arrow keys move between tabs, as a tablist should.
     const onTabKeyDown = (e, index) => {
@@ -419,7 +420,7 @@ export default function Work() {
                             </div>
                             <div className="work-item-info">
                                 <h3>{project.title}</h3>
-                                <span>{CATEGORY_LABEL[project.category]}</span>
+                                <span>{categoryLabel(project)}</span>
                             </div>
                         </a>
                     ))}

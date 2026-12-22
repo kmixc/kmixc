@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import projectsData from "../data/projects.json";
-import { allProjects, CATEGORY_LABEL, getNextProject } from "../data/workProjects";
+import { allProjects, categoryLabel, getNextProject } from "../data/workProjects";
 import "../css/ProjectDetail.css";
 import Preloader from "../components/Preloader";
 import Footer from "../components/Footer";
@@ -12,7 +12,35 @@ const TYPE_BY_LABEL = {
     "Spec for": "Spec ad",
     "Spec": "Spec ad",
     "Event": "Event coverage",
+    "Social media management": "Social media management",
+    "Social content": "Social content",
 };
+
+const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// A vertical reel that plays muted on loop only while it is on screen.
+function Reel({ reel, index, title, onOpen }) {
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const video = ref.current;
+        if (!video || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) video.play().catch(() => {});
+            else video.pause();
+        }, { threshold: 0.35 });
+        io.observe(video);
+        return () => io.disconnect();
+    }, []);
+
+    return (
+        <button type="button" className="pd-reel" onClick={onOpen} aria-label={`Play ${title} reel ${index + 1} with sound`}>
+            <video ref={ref} src={reel.src} poster={reel.poster} muted loop playsInline preload="none" />
+        </button>
+    );
+}
 
 // Films sit in a full-width 16:9 frame on desktop; a tall film (like 5:4)
 // shows Vimeo's black bars at the sides. On phones the frame takes the
@@ -28,7 +56,13 @@ const ProjectDetail = () => {
         src: require(`../assets/img/projects/${image}`)
     }));
 
+    const reels = (project?.reels || []).map((reel) => ({
+        src: require(`../assets/reels/${reel}`),
+        poster: require(`../assets/reels/${reel.replace(/\.mp4$/, ".jpg")}`)
+    }));
+
     const [lightboxIndex, setLightboxIndex] = useState(null);
+    const [reelIndex, setReelIndex] = useState(null);
 
     const closeLightbox = useCallback(() => setLightboxIndex(null), []);
     const prevImage = useCallback(() => setLightboxIndex(i => (i - 1 + images.length) % images.length), [images.length]);
@@ -45,15 +79,28 @@ const ProjectDetail = () => {
         return () => window.removeEventListener("keydown", onKey);
     }, [lightboxIndex, prevImage, nextImage, closeLightbox]);
 
+    useEffect(() => {
+        if (reelIndex === null) return;
+        const onKey = (e) => {
+            if (e.key === "Escape") setReelIndex(null);
+            else if (e.key === "ArrowLeft") setReelIndex(i => (i - 1 + reels.length) % reels.length);
+            else if (e.key === "ArrowRight") setReelIndex(i => (i + 1) % reels.length);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [reelIndex, reels.length]);
+
     if (!project) {
         return <h1>Project Not Found</h1>;
     }
 
     const videos = project.videos || [];
     const label = project.metaLabel || (project.spec ? "Spec for" : "Client");
-    const category = allProjects.find((p) => p.route === route)?.category;
+    const workEntry = allProjects.find((p) => p.route === route);
+    const category = workEntry && categoryLabel(workEntry);
     const next = getNextProject(route);
     const hasFrames = images.length > 0;
+    const isSocial = reels.length > 0;
 
     const text = (
         <>
@@ -87,7 +134,7 @@ const ProjectDetail = () => {
                     {category && (
                         <div>
                             <dt>Category</dt>
-                            <dd>{CATEGORY_LABEL[category]}</dd>
+                            <dd>{category}</dd>
                         </div>
                     )}
                 </dl>
@@ -110,6 +157,14 @@ const ProjectDetail = () => {
                 </section>
             )}
 
+            {isSocial && (
+                <section className="pd-reels" aria-label="Reels" style={{ "--reel-count": Math.min(reels.length, 4) }}>
+                    {reels.map((reel, index) => (
+                        <Reel key={`reel-${index}`} reel={reel} index={index} title={project.title} onOpen={() => setReelIndex(index)} />
+                    ))}
+                </section>
+            )}
+
             {hasFrames ? (
                 <section className="pd-body pd-body--split">
                     <aside className="pd-aside">
@@ -117,7 +172,7 @@ const ProjectDetail = () => {
                         {text}
                         <Link to="/projects" className="pd-all">All work <span aria-hidden="true">→</span></Link>
                     </aside>
-                    <div className="pd-frames">
+                    <div className={`pd-frames${isSocial ? " pd-frames--portrait" : ""}`}>
                         {images.map((item, index) => (
                             <button
                                 type="button"
@@ -151,6 +206,21 @@ const ProjectDetail = () => {
                         <img src={images[lightboxIndex].src} alt={`Frame ${lightboxIndex + 1}`} />
                     </div>
                     <button className="lightbox-next" onClick={(e) => { e.stopPropagation(); nextImage(); }} aria-label="Next frame">&#8250;</button>
+                </div>
+            )}
+
+            {reelIndex !== null && (
+                <div className="lightbox-overlay" onClick={() => setReelIndex(null)}>
+                    <button className="lightbox-close" onClick={() => setReelIndex(null)} aria-label="Close">&#x2715;</button>
+                    {reels.length > 1 && (
+                        <button className="lightbox-prev" onClick={(e) => { e.stopPropagation(); setReelIndex(i => (i - 1 + reels.length) % reels.length); }} aria-label="Previous reel">&#8249;</button>
+                    )}
+                    <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+                        <video key={reelIndex} className="pd-reel-player" src={reels[reelIndex].src} poster={reels[reelIndex].poster} controls autoPlay playsInline />
+                    </div>
+                    {reels.length > 1 && (
+                        <button className="lightbox-next" onClick={(e) => { e.stopPropagation(); setReelIndex(i => (i + 1) % reels.length); }} aria-label="Next reel">&#8250;</button>
+                    )}
                 </div>
             )}
 

@@ -34,12 +34,15 @@ import GolfImg from '../img/work_thumbs/golf-cover.webp'
 import RunningImg from '../img/work_thumbs/running-cover.webp'
 import HiteckImg from '../img/work_thumbs/hiteck-cover.webp'
 import IrangeImg from '../img/work_thumbs/irange-cover.webp'
+import TheLabImg from '../img/work_thumbs/thelab-cover.webp'
+import OdinImg from '../img/work_thumbs/odin-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
     events: "Event",
     weddings: "Wedding",
     construction: "Construction",
+    social: "Social",
 };
 
 export const allProjects = [
@@ -53,6 +56,8 @@ export const allProjects = [
     { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
     { id: 33, title: "HiTeck Medical", img: HiteckImg, category: "commercial", route: "/projects/hiteck-medical" },
     { id: 34, title: "iRange Toronto", img: IrangeImg, category: "commercial", route: "/projects/irange" },
+    { id: 35, title: "The Lab", img: TheLabImg, category: "social", route: "/projects/the-lab" },
+    { id: 36, title: "ODIN", img: OdinImg, category: ["social", "events"], route: "/projects/odin" },
     { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
     { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
@@ -81,6 +86,15 @@ export const allProjects = [
 
 // The project after `route` in grid order; the last loops to the first.
 // A route that isn't on the Work page also points to the first.
+// A project can sit in one category or several (a list).
+export function inCategory(project, key) {
+    return [].concat(project.category).includes(key);
+}
+
+export function categoryLabel(project) {
+    return [].concat(project.category).map(c => CATEGORY_LABEL[c]).join(" & ");
+}
+
 export function getNextProject(route) {
     const i = allProjects.findIndex(p => p.route === route);
     return allProjects[(i + 1) % allProjects.length];
