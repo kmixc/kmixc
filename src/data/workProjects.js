@@ -33,6 +33,7 @@ import L5Img from '../img/work_thumbs/l5health-cover.webp'
 import GolfImg from '../img/work_thumbs/golf-cover.webp'
 import RunningImg from '../img/work_thumbs/running-cover.webp'
 import HiteckImg from '../img/work_thumbs/hiteck-cover.webp'
+import IrangeImg from '../img/work_thumbs/irange-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
@@ -51,6 +52,7 @@ export const allProjects = [
     { id: 32, title: "Last Lap", img: RunningImg, category: "commercial", route: "/projects/last-lap" },
     { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
     { id: 33, title: "HiTeck Medical", img: HiteckImg, category: "commercial", route: "/projects/hiteck-medical" },
+    { id: 34, title: "iRange Toronto", img: IrangeImg, category: "commercial", route: "/projects/irange" },
     { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
     { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },

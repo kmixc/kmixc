@@ -38,6 +38,7 @@ import L5Video from '../img/videos/l5_video.mp4'
 import GolfVideo from '../img/videos/golf_video.mp4'
 import RunningVideo from '../img/videos/running_video.mp4'
 import HiteckVideo from '../img/videos/hiteck_video.mp4'
+import IrangeVideo from '../img/videos/irange_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -75,6 +76,7 @@ const HOVER_VIDEOS = {
     "/projects/golf-spec": { src: GolfVideo },
     "/projects/last-lap": { src: RunningVideo },
     "/projects/hiteck-medical": { src: HiteckVideo },
+    "/projects/irange": { src: IrangeVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 
