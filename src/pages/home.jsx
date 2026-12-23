@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 //VIDEOS
-import Video from '../img/backgrounds/Website_Banner.mp4'
+import Video from '../img/backgrounds/Website_Banner_2026.mp4'
 
 //COMPONENTS
 import ProjectsMarquee from '../components/projectsMarquee.jsx'
