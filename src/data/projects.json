@@ -797,6 +797,52 @@
         ]
     },
     {
+        "id": "brickroom",
+        "title": "Brickroom",
+        "description": "Drink photography and a menu preview for Brickroom's summer menu.",
+        "about": "Brickroom was launching a new summer menu of layered matcha and coffee drinks and needed images to announce it.",
+        "approach": "We shot each drink as a hero: on the counter, overhead, held up against the shelves and out on the patio in natural light. A short preview clip lines the new drinks up on the bar one by one.",
+        "portraitFrames": true,
+        "images": [
+            "brickroom/1.jpg",
+            "brickroom/2.jpg",
+            "brickroom/3.jpg",
+            "brickroom/4.jpg",
+            "brickroom/5.jpg",
+            "brickroom/6.jpg"
+        ],
+        "localFilm": "brickroom.mp4",
+        "videoAspectRatio": "5 / 4"
+    },
+    {
+        "id": "danielle-&-nick",
+        "title": "Danielle & Nick",
+        "description": "A surprise proposal at Cave Spring Vineyard.",
+        "about": "Nick proposed to Danielle in a candlelit barn at Cave Spring Vineyard, with a violinist playing and flowers waiting on the wine barrels. After the yes, the two of them spent the afternoon walking the vineyard rows together.",
+        "approach": "We stayed out of sight for the proposal itself, catching the moment from the back of the barn as it happened. Then we followed them out into the vines for relaxed portraits and a short film: the walk, the ring, the gazebo and the quiet minutes in the grass.",
+        "videoAspectRatio": "5 / 4",
+        "videos": [
+            "https://player.vimeo.com/video/1257531515?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "danielle_nick/1.jpg",
+            "danielle_nick/2.jpg",
+            "danielle_nick/3.jpg",
+            "danielle_nick/4.jpg",
+            "danielle_nick/5.jpg",
+            "danielle_nick/6.jpg",
+            "danielle_nick/7.jpg",
+            "danielle_nick/8.jpg",
+            "danielle_nick/9.jpg",
+            "danielle_nick/10.jpg",
+            "danielle_nick/11.jpg",
+            "danielle_nick/12.jpg",
+            "danielle_nick/13.jpg",
+            "danielle_nick/14.jpg",
+            "danielle_nick/15.jpg"
+        ]
+    },
+    {
         "id": "hyrox-toronto",
         "title": "HYROX Toronto",
         "metaLabel": "Event",

@@ -40,6 +40,8 @@ import RunningVideo from '../img/videos/running_video.mp4'
 import HiteckVideo from '../img/videos/hiteck_video.mp4'
 import IrangeVideo from '../img/videos/irange_video.mp4'
 import CopernicusVideo from '../img/videos/copernicus_video.mp4'
+import DanielleNickVideo from '../img/videos/danielle_nick_video.mp4'
+import BrickroomVideo from '../img/videos/brickroom_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -80,6 +82,8 @@ const HOVER_VIDEOS = {
     "/projects/hiteck-medical": { src: HiteckVideo },
     "/projects/irange": { src: IrangeVideo },
     "/projects/copernicus-lodge": { src: CopernicusVideo },
+    "/projects/danielle-&-nick": { src: DanielleNickVideo },
+    "/projects/brickroom": { src: BrickroomVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 
@@ -330,8 +334,120 @@ function BestWorkFrame({ project, large }) {
     );
 }
 
+const VIEW_KEY = "work-view";
+
+function readView() {
+    try {
+        return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid";
+    } catch {
+        return "grid";
+    }
+}
+
+// List view: one row per project. On a mouse, a preview of the hovered
+// project (its clip where there is one) follows the cursor.
+function WorkList({ projects }) {
+    const previewRef = useRef(null);
+    const moveRef = useRef(null);
+    const [shown, setShown] = useState(null);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const el = previewRef.current;
+        if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        const duration = prefersReducedMotion() ? 0 : 0.6;
+        gsap.set(el, { xPercent: -50, yPercent: -50 });
+        const xTo = gsap.quickTo(el, "x", { duration, ease: "power3" });
+        const yTo = gsap.quickTo(el, "y", { duration, ease: "power3" });
+        moveRef.current = (e, jump) => {
+            if (jump) gsap.set(el, { x: e.clientX, y: e.clientY });
+            xTo(e.clientX);
+            yTo(e.clientY);
+        };
+        return () => { moveRef.current = null; };
+    }, []);
+
+    const clip = shown && HOVER_VIDEOS[shown.route];
+
+    return (
+        <>
+            <ol
+                className="work-list"
+                onMouseEnter={(e) => moveRef.current?.(e, true)}
+                onMouseMove={(e) => moveRef.current?.(e)}
+                onMouseLeave={() => setVisible(false)}
+            >
+                {projects.map((project, i) => (
+                    <li key={project.id} style={{ "--i": Math.min(i, 12) }}>
+                        <a
+                            href={project.route}
+                            className="work-row"
+                            onMouseEnter={() => { setShown(project); setVisible(true); }}
+                            onFocus={() => setShown(project)}
+                        >
+                            <span className="work-row-num">{String(i + 1).padStart(2, "0")}</span>
+                            <h3 className="work-row-title">{project.title}</h3>
+                            <span className="work-row-cat">{categoryLabel(project)}</span>
+                            <span className="work-row-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                ))}
+                <li style={{ "--i": Math.min(projects.length, 12) }}>
+                    <a href="/contact" className="work-row work-row-cta">
+                        <span className="work-row-num">+</span>
+                        <span className="work-row-title">Your project next</span>
+                        <span className="work-row-cat">Get in touch</span>
+                        <span className="work-row-arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+            </ol>
+            <div ref={previewRef} className={`work-list-preview${visible ? " is-visible" : ""}`} aria-hidden="true">
+                {shown && (
+                    <>
+                        <img src={shown.img} alt="" decoding="async" />
+                        {clip && (
+                            <video
+                                key={shown.route}
+                                src={clip.src}
+                                style={{ "--scale": clip.scale || 1, objectPosition: clip.position }}
+                                muted
+                                loop
+                                playsInline
+                                autoPlay
+                            />
+                        )}
+                    </>
+                )}
+            </div>
+        </>
+    );
+}
+
+const GridIcon = () => (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="1" width="6" height="6" rx="1" />
+        <rect x="9" y="1" width="6" height="6" rx="1" />
+        <rect x="1" y="9" width="6" height="6" rx="1" />
+        <rect x="9" y="9" width="6" height="6" rx="1" />
+    </svg>
+);
+
+const ListIcon = () => (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1" y="2" width="14" height="1.6" rx="0.8" />
+        <rect x="1" y="7.2" width="14" height="1.6" rx="0.8" />
+        <rect x="1" y="12.4" width="14" height="1.6" rx="0.8" />
+    </svg>
+);
+
 export default function Work() {
     const [activeCategory, setActiveCategory] = useState("all");
+    const [view, setView] = useState(readView);
+
+    const changeView = (next) => {
+        setView(next);
+        try { localStorage.setItem(VIEW_KEY, next); } catch { }
+    };
 
     const counts = CATEGORIES.reduce((acc, cat) => {
         acc[cat.key] = cat.key === "all"
@@ -371,6 +487,7 @@ export default function Work() {
             </section>
 
             <section className="work-all" data-navbar-theme="light" aria-label="All projects">
+                <div className="work-controls">
                 <div className="work-tabs" role="tablist" aria-label="Filter projects">
                     {CATEGORIES.map((cat, i) => (
                         <button
@@ -388,13 +505,45 @@ export default function Work() {
                         </button>
                     ))}
                 </div>
+                <div className="work-view" role="group" aria-label="Layout">
+                    <button
+                        type="button"
+                        aria-label="Grid view"
+                        aria-pressed={view === "grid"}
+                        className={view === "grid" ? "is-active" : ""}
+                        onClick={() => changeView("grid")}
+                    >
+                        <GridIcon />
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="List view"
+                        aria-pressed={view === "list"}
+                        className={view === "list" ? "is-active" : ""}
+                        onClick={() => changeView("list")}
+                    >
+                        <ListIcon />
+                    </button>
+                </div>
+                </div>
 
+                {view === "list" ? (
+                <div
+                    id="work-grid"
+                    role="tabpanel"
+                    aria-labelledby={`work-tab-${activeCategory}`}
+                    className="work-list-wrap"
+                    key={`list-${activeCategory}`}
+                >
+                    <WorkList projects={filtered} />
+                </div>
+                ) : (
                 <div
                     id="work-grid"
                     role="tabpanel"
                     aria-labelledby={`work-tab-${activeCategory}`}
                     className="work-grid"
-                    key={activeCategory}
+                    key={`grid-${activeCategory}`}
                 >
                     {filtered.map((project, i) => (
                         <a
@@ -432,6 +581,7 @@ export default function Work() {
                         <span className="work-cta-link">Get in touch <span aria-hidden="true">→</span></span>
                     </a>
                 </div>
+                )}
             </section>
 
             <Footer dark />

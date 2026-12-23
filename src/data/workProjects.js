@@ -38,6 +38,8 @@ import TheLabImg from '../img/work_thumbs/thelab-cover.webp'
 import OdinImg from '../img/work_thumbs/odin-cover.webp'
 import TdcImg from '../img/work_thumbs/tdc-cover.webp'
 import CopernicusLodgeImg from '../img/work_thumbs/copernicus-cover.webp'
+import DanielleNickImg from '../img/work_thumbs/danielle-nick-cover.webp'
+import BrickroomImg from '../img/work_thumbs/brickroom-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
@@ -59,11 +61,13 @@ export const allProjects = [
     { id: 33, title: "HiTeck Medical", img: HiteckImg, category: "commercial", route: "/projects/hiteck-medical" },
     { id: 34, title: "iRange Toronto", img: IrangeImg, category: "commercial", route: "/projects/irange" },
     { id: 38, title: "Copernicus Lodge", img: CopernicusLodgeImg, category: "commercial", route: "/projects/copernicus-lodge" },
+    { id: 40, title: "Brickroom", img: BrickroomImg, category: "commercial", route: "/projects/brickroom" },
     { id: 35, title: "The Lab", img: TheLabImg, category: "social", route: "/projects/the-lab" },
     { id: 36, title: "ODIN", img: OdinImg, category: ["social", "events"], route: "/projects/odin" },
     { id: 37, title: "The Dental Clinic", img: TdcImg, category: "social", route: "/projects/the-dental-clinic" },
     { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
+    { id: 39, title: "Danielle & Nick", img: DanielleNickImg, category: "weddings", route: "/projects/danielle-&-nick" },
     { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
     { id: 2, title: "LZ World Tour", img: LzImg, category: "events", route: "/projects/lz-world-tour" },
     { id: 5, title: "Power Yoga Canada", img: YogaImg, category: "commercial", route: "/projects/power-yoga-canada" },

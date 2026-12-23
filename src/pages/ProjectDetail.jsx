@@ -140,7 +140,7 @@ const ProjectDetail = () => {
                 </dl>
             </header>
 
-            {videos.length > 0 && (
+            {(videos.length > 0 || project.localFilm) && (
                 <section className="pd-films" aria-label="Film">
                     {videos.map((video, index) => (
                         <div className="pd-film" key={`video-${index}`}>
@@ -154,6 +154,20 @@ const ProjectDetail = () => {
                             />
                         </div>
                     ))}
+                    {/* A film kept with the site instead of on Vimeo. */}
+                    {project.localFilm && (
+                        <div className="pd-film">
+                            <video
+                                src={require(`../assets/films/${project.localFilm}`)}
+                                controls
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                style={filmStyle(project.videoAspectRatio)}
+                            />
+                        </div>
+                    )}
                 </section>
             )}
 
@@ -172,7 +186,7 @@ const ProjectDetail = () => {
                         {text}
                         <Link to="/projects" className="pd-all">All work <span aria-hidden="true">→</span></Link>
                     </aside>
-                    <div className={`pd-frames${isSocial ? " pd-frames--portrait" : ""}`}>
+                    <div className={`pd-frames${isSocial || project.portraitFrames ? " pd-frames--portrait" : ""}`}>
                         {images.map((item, index) => (
                             <button
                                 type="button"
