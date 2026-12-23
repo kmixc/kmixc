@@ -1,0 +1,229 @@
+/* ── Sections shared by the service pages (Visual Content, Website
+   Development), in the Work page's language. These sit inside a
+   .work-page wrapper, whose type, colours and variables they use. ── */
+
+.sp-page .best-work-head p {
+    font-weight: 400;
+}
+
+.sp-section {
+    padding: 0 var(--work-pad) clamp(110px, 11vw, 160px);
+}
+
+/* ── Rows: one per format or service ── */
+
+.sp-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--work-rule);
+}
+
+.sp-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px 40px;
+    align-items: baseline;
+    padding: clamp(24px, 2.4vw, 36px) 0;
+    border-top: 1px solid var(--work-rule);
+}
+
+.sp-row h3 {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: clamp(30px, 3vw, 56px);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: var(--work-ink);
+}
+
+.sp-row ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sp-row li {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--work-muted);
+}
+
+/* ── Columns: steps or reasons side by side ── */
+
+.sp-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sp-col {
+    padding-top: clamp(18px, 1.8vw, 24px);
+    border-top: 1px solid var(--work-rule);
+}
+
+.sp-col-num {
+    display: block;
+    margin-bottom: clamp(28px, 4vw, 64px);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(247, 245, 240, 0.45);
+}
+
+.sp-col h3 {
+    margin: 0 0 10px;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: clamp(24px, 2.2vw, 34px);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--work-ink);
+}
+
+.sp-col p {
+    max-width: 40ch;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--work-muted);
+}
+
+/* ── The record, as one sentence ── */
+
+.sp-record p {
+    max-width: 18em;
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(34px, 4.6vw, 76px);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: balance;
+    color: var(--work-muted);
+}
+
+.sp-record strong {
+    font-weight: 400;
+    color: var(--work-ink);
+}
+
+/* ── Closing card, like the one that ends the Work grid ── */
+
+.sp-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-height: clamp(320px, 34vw, 500px);
+    padding: clamp(24px, 3.4vw, 56px);
+    border-radius: 16px;
+    background: var(--work-ink);
+    color: #111;
+}
+
+.sp-page a.sp-cta {
+    color: #111;
+}
+
+.sp-cta h2 {
+    max-width: 14em;
+    margin: 0;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: clamp(38px, 5.4vw, 92px);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    text-wrap: balance;
+    color: #111;
+}
+
+.sp-cta p {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(17, 17, 17, 0.62);
+}
+
+.sp-cta-link {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.sp-cta-link span {
+    display: inline-block;
+    transition: transform 0.4s var(--work-ease);
+}
+
+.sp-cta:hover .sp-cta-link span {
+    transform: translateX(6px);
+}
+
+.sp-cta:focus-visible {
+    outline: 2px solid var(--work-accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .sp-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-cols {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-col-num {
+        margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    .sp-row ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Four columns, for reasons rather than steps. */
+.sp-cols--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sp-cols--4 .sp-col h3 {
+    margin-top: clamp(28px, 4vw, 56px);
+}
+
+.sp-cta-foot {
+    display: grid;
+    gap: 10px;
+}
+
+.sp-cta .sp-cta-notes {
+    font-size: 13px;
+    color: rgba(17, 17, 17, 0.5);
+}
+
+@media (max-width: 1024px) {
+    .sp-cols--4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .sp-cols--4 {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-cols--4 .sp-col h3 {
+        margin-top: 0;
+    }
+}
