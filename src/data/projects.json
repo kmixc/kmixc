@@ -770,6 +770,33 @@
         ]
     },
     {
+        "id": "copernicus-lodge",
+        "title": "Copernicus Lodge",
+        "description": "A community film for Copernicus Lodge, a home for generations of Polish Canadians in Toronto.",
+        "about": "Copernicus Lodge is a seniors' residence and long-term care home in Toronto, built by and for the Polish Canadian community. Residents hear their own language, celebrate their own holidays and attend Mass in Polish. The film tells the story of the place through the people who live and work there.",
+        "approach": "We let residents, families and staff tell it in their own words, with interviews in the library, the residents' rooms and the dining hall. Between them we filmed daily life: concerts, folk costumes, the chapel and the garden, so the film shows a community and not just a building.",
+        "videos": [
+            "https://player.vimeo.com/video/1257531015?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "copernicus_lodge/1.jpg",
+            "copernicus_lodge/2.jpg",
+            "copernicus_lodge/3.jpg",
+            "copernicus_lodge/4.jpg",
+            "copernicus_lodge/5.jpg",
+            "copernicus_lodge/6.jpg",
+            "copernicus_lodge/7.jpg",
+            "copernicus_lodge/8.jpg",
+            "copernicus_lodge/9.jpg",
+            "copernicus_lodge/10.jpg",
+            "copernicus_lodge/11.jpg",
+            "copernicus_lodge/12.jpg",
+            "copernicus_lodge/13.jpg",
+            "copernicus_lodge/14.jpg",
+            "copernicus_lodge/15.jpg"
+        ]
+    },
+    {
         "id": "hyrox-toronto",
         "title": "HYROX Toronto",
         "metaLabel": "Event",
@@ -879,6 +906,34 @@
             "odin/10.jpg",
             "odin/11.jpg",
             "odin/12.jpg"
+        ]
+    },
+    {
+        "id": "the-dental-clinic",
+        "title": "The Dental Clinic",
+        "metaLabel": "Social content",
+        "description": "Social content for The Dental Clinic.",
+        "about": "The Dental Clinic is a family and implant practice with a bright, modern space and a team patients get to know by name. We film their social content, so new patients can meet the dentists and see how the clinic works before they ever book.",
+        "approach": "Short vertical videos with the team talking straight to camera about treatments like implants, cut with real moments in the operatory and styled captions for the feed. Photos of the clinic, the team at work and the building itself fill out their posts.",
+        "reels": [
+            "the_dental_clinic/1.mp4",
+            "the_dental_clinic/2.mp4",
+            "the_dental_clinic/3.mp4",
+            "the_dental_clinic/4.mp4"
+        ],
+        "images": [
+            "the_dental_clinic/1.jpg",
+            "the_dental_clinic/2.jpg",
+            "the_dental_clinic/3.jpg",
+            "the_dental_clinic/4.jpg",
+            "the_dental_clinic/5.jpg",
+            "the_dental_clinic/6.jpg",
+            "the_dental_clinic/7.jpg",
+            "the_dental_clinic/8.jpg",
+            "the_dental_clinic/9.jpg",
+            "the_dental_clinic/10.jpg",
+            "the_dental_clinic/11.jpg",
+            "the_dental_clinic/12.jpg"
         ]
     }
 ]

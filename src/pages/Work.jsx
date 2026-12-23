@@ -39,6 +39,7 @@ import GolfVideo from '../img/videos/golf_video.mp4'
 import RunningVideo from '../img/videos/running_video.mp4'
 import HiteckVideo from '../img/videos/hiteck_video.mp4'
 import IrangeVideo from '../img/videos/irange_video.mp4'
+import CopernicusVideo from '../img/videos/copernicus_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -78,6 +79,7 @@ const HOVER_VIDEOS = {
     "/projects/last-lap": { src: RunningVideo },
     "/projects/hiteck-medical": { src: HiteckVideo },
     "/projects/irange": { src: IrangeVideo },
+    "/projects/copernicus-lodge": { src: CopernicusVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 

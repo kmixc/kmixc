@@ -36,6 +36,8 @@ import HiteckImg from '../img/work_thumbs/hiteck-cover.webp'
 import IrangeImg from '../img/work_thumbs/irange-cover.webp'
 import TheLabImg from '../img/work_thumbs/thelab-cover.webp'
 import OdinImg from '../img/work_thumbs/odin-cover.webp'
+import TdcImg from '../img/work_thumbs/tdc-cover.webp'
+import CopernicusLodgeImg from '../img/work_thumbs/copernicus-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
@@ -56,8 +58,10 @@ export const allProjects = [
     { id: 26, title: "Grindhouse", img: GrindhouseImg, category: "commercial", route: "/projects/grindhouse" },
     { id: 33, title: "HiTeck Medical", img: HiteckImg, category: "commercial", route: "/projects/hiteck-medical" },
     { id: 34, title: "iRange Toronto", img: IrangeImg, category: "commercial", route: "/projects/irange" },
+    { id: 38, title: "Copernicus Lodge", img: CopernicusLodgeImg, category: "commercial", route: "/projects/copernicus-lodge" },
     { id: 35, title: "The Lab", img: TheLabImg, category: "social", route: "/projects/the-lab" },
     { id: 36, title: "ODIN", img: OdinImg, category: ["social", "events"], route: "/projects/odin" },
+    { id: 37, title: "The Dental Clinic", img: TdcImg, category: "social", route: "/projects/the-dental-clinic" },
     { id: 3, title: "Custom Glass Railings", img: CgrImg, category: "construction", route: "/projects/custom-glass-railings" },
     { id: 24, title: "Ship & Zach", img: ShipImg, category: "weddings", route: "/projects/ship-&-zach" },
     { id: 28, title: "L5 Health & Fitness", img: L5Img, category: "commercial", route: "/projects/l5-health" },
