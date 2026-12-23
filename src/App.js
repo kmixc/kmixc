@@ -6,6 +6,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop.jsx'
 import PageTransition from './components/PageTransition';
+import { useRouteMeta } from './components/usePageMeta';
 
 //PAGES
 const Home = lazy(() => import('./pages/home.jsx'));
@@ -29,6 +30,7 @@ const STANDALONE_PATHS = ['/portraitstudio'];
 function App() {
   const { pathname } = useLocation();
   const isStandalone = STANDALONE_PATHS.includes(pathname.replace(/\/+$/, ''));
+  useRouteMeta(pathname);
 
   return (
     <>

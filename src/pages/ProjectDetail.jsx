@@ -5,6 +5,7 @@ import { allProjects, categoryLabel, getNextProject } from "../data/workProjects
 import "../css/ProjectDetail.css";
 import Preloader from "../components/Preloader";
 import Footer from "../components/Footer";
+import { usePageMeta, SITE_NAME } from "../components/usePageMeta";
 
 // What the details row says for each kicker label.
 const TYPE_BY_LABEL = {
@@ -51,6 +52,13 @@ const ProjectDetail = () => {
     const { projectId } = useParams();
     const project = projectsData.find((p) => p.id === projectId);
     const route = `/projects/${projectId}`;
+
+    // Each project gets its own title and description in search results.
+    usePageMeta({
+        title: project ? `${project.title} | ${SITE_NAME}` : undefined,
+        description: project?.description,
+        path: route,
+    });
 
     const images = (project?.images || []).map((image) => ({
         src: require(`../assets/img/projects/${image}`)

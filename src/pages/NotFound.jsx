@@ -7,6 +7,7 @@ import '../css/NotFound.css'
 import Preloader from '../components/Preloader';
 import WorkHero, { prefersReducedMotion } from '../components/WorkHero.jsx';
 import Footer from '../components/Footer.jsx'
+import { usePageMeta, SITE_NAME } from '../components/usePageMeta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,15 @@ const LINKS = [
 export default function NotFound() {
     const pageRef = useRef(null);
     const sheetRef = useRef(null);
+
+    // The app answers every unknown address with this page, so keep it out
+    // of search results.
+    usePageMeta({
+        title: `Page not found | ${SITE_NAME}`,
+        description: "This page doesn't exist, or it has moved.",
+        path: window.location.pathname,
+        noindex: true,
+    });
 
     // The hero stays pinned (CSS sticky) while the sheet slides up over it;
     // as it's covered, the hero sinks back and fades into the dark.

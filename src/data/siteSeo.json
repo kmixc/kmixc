@@ -1,0 +1,62 @@
+{
+    "siteUrl": "https://www.kmixc.com",
+    "siteName": "Kmixc Studio",
+    "image": "https://www.kmixc.com/og-image.jpg",
+    "summary": "Kmixc Studio is a video and photo studio based in Ontario, Canada, founded by filmmaker and creative director Oliver Kmiec. It makes brand films, photography, social media content and websites for businesses, events and weddings.",
+    "pages": [
+        {
+            "path": "/",
+            "title": "Kmixc Studio | Video, Photo & Web Studio in Ontario",
+            "description": "Kmixc Studio makes brand films, photography, social content and websites for businesses across the Greater Toronto Area. See the work, then start a project.",
+            "llms": "Home page: showreel, client logos and how a project comes together."
+        },
+        {
+            "path": "/projects",
+            "title": "Work | Kmixc Studio",
+            "description": "Selected video and photo projects from Kmixc Studio: commercial films, events, weddings, construction and social content, each with the full film and stills.",
+            "llms": "Every project, filterable by commercial, events, weddings, construction and social."
+        },
+        {
+            "path": "/visual-content",
+            "title": "Video & Photo Production | Kmixc Studio",
+            "description": "Brand films, short-form edits, interviews, event coverage and editorial photography, shot together so your rollout feels connected on every platform.",
+            "llms": "Video and photo production: brand films, vertical edits, interviews, event coverage, editorial and portrait photography."
+        },
+        {
+            "path": "/website-development",
+            "title": "Website Design & Development | Kmixc Studio",
+            "description": "Custom websites designed and built in React, with performance and SEO foundations included. Most projects go live 3–6 weeks after the first call.",
+            "llms": "Website design and React development, performance optimization and SEO foundations. Seven-step process from discovery to launch."
+        },
+        {
+            "path": "/social-media",
+            "title": "Social Media Content | Kmixc Studio",
+            "description": "Short-form video and photo content that keeps your brand consistent and growing on Instagram, TikTok and beyond.",
+            "llms": "Social media content: short-form vertical video, creator-style content and photography for brands."
+        },
+        {
+            "path": "/services",
+            "title": "Services | Kmixc Studio",
+            "description": "Videography, photography, web design and social media from one studio. See what Kmixc Studio offers and how each service fits your brand.",
+            "llms": "Overview of all services: videography, photography, web design and social media."
+        },
+        {
+            "path": "/about",
+            "title": "About | Kmixc Studio",
+            "description": "Kmixc Studio was founded by filmmaker and creative director Oliver Kmiec. Meet the studio and see how a project comes together, from brief to finished film.",
+            "llms": "About the studio and its founder, Oliver Kmiec, and a walkthrough of one real project."
+        },
+        {
+            "path": "/contact",
+            "title": "Contact | Kmixc Studio",
+            "description": "Tell us about your project. Email oliver@kmixc.com or send a message through the form, and we'll get back to you.",
+            "llms": "Contact form and email (oliver@kmixc.com) for new projects."
+        }
+    ],
+    "noindex": ["/projects-old", "/contactcard"],
+    "socials": [
+        "https://instagram.com/kmixcvisuals",
+        "https://www.linkedin.com/in/oliver-kmiec-5b601b1b0/",
+        "https://www.youtube.com/@kmixc"
+    ]
+}
