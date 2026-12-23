@@ -387,6 +387,9 @@ function WorkList({ projects }) {
                             onMouseEnter={() => { setShown(project); setVisible(true); }}
                             onFocus={() => setShown(project)}
                         >
+                            <span className="work-row-thumb" aria-hidden="true">
+                                <img src={project.img} alt="" loading="lazy" decoding="async" />
+                            </span>
                             <span className="work-row-num">{String(i + 1).padStart(2, "0")}</span>
                             <h3 className="work-row-title">{project.title}</h3>
                             <span className="work-row-cat">{categoryLabel(project)}</span>
@@ -396,6 +399,7 @@ function WorkList({ projects }) {
                 ))}
                 <li style={{ "--i": Math.min(projects.length, 12) }}>
                     <a href="/contact" className="work-row work-row-cta">
+                        <span className="work-row-thumb work-row-thumb--cta" aria-hidden="true">+</span>
                         <span className="work-row-num">+</span>
                         <span className="work-row-title">Your project next</span>
                         <span className="work-row-cat">Get in touch</span>
