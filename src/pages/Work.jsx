@@ -42,6 +42,7 @@ import IrangeVideo from '../img/videos/irange_video.mp4'
 import CopernicusVideo from '../img/videos/copernicus_video.mp4'
 import DanielleNickVideo from '../img/videos/danielle_nick_video.mp4'
 import BrickroomVideo from '../img/videos/brickroom_video.mp4'
+import StarcommVideo from '../img/videos/starcomm_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
@@ -84,6 +85,7 @@ const HOVER_VIDEOS = {
     "/projects/copernicus-lodge": { src: CopernicusVideo },
     "/projects/danielle-&-nick": { src: DanielleNickVideo },
     "/projects/brickroom": { src: BrickroomVideo },
+    "/projects/starcomm": { src: StarcommVideo },
     "/projects/ship-&-zach": { src: ShipZachVideo, position: "center 18%" },
 };
 

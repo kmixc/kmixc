@@ -40,6 +40,7 @@ import TdcImg from '../img/work_thumbs/tdc-cover.webp'
 import CopernicusLodgeImg from '../img/work_thumbs/copernicus-cover.webp'
 import DanielleNickImg from '../img/work_thumbs/danielle-nick-cover.webp'
 import BrickroomImg from '../img/work_thumbs/brickroom-cover.webp'
+import StarcommImg from '../img/work_thumbs/starcomm-cover.webp'
 
 export const CATEGORY_LABEL = {
     commercial: "Commercial",
@@ -62,6 +63,7 @@ export const allProjects = [
     { id: 34, title: "iRange Toronto", img: IrangeImg, category: "commercial", route: "/projects/irange" },
     { id: 38, title: "Copernicus Lodge", img: CopernicusLodgeImg, category: "commercial", route: "/projects/copernicus-lodge" },
     { id: 40, title: "Brickroom", img: BrickroomImg, category: "commercial", route: "/projects/brickroom" },
+    { id: 41, title: "Starcomm Technologies", img: StarcommImg, category: "commercial", route: "/projects/starcomm" },
     { id: 35, title: "The Lab", img: TheLabImg, category: "social", route: "/projects/the-lab" },
     { id: 36, title: "ODIN", img: OdinImg, category: ["social", "events"], route: "/projects/odin" },
     { id: 37, title: "The Dental Clinic", img: TdcImg, category: "social", route: "/projects/the-dental-clinic" },

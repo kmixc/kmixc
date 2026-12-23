@@ -815,6 +815,33 @@
         "videoAspectRatio": "5 / 4"
     },
     {
+        "id": "starcomm",
+        "title": "Starcomm Technologies",
+        "description": "A client testimonial filmed at Watermelon Dental in Bolton, Ontario.",
+        "about": "Starcomm Technologies installed the technology for Watermelon Dental, a new watermelon-themed dental practice in Bolton, Ontario. They wanted a testimonial from the owner, Dr. Sanjukta Mohanta, to show other practices what working with them is like.",
+        "approach": "We built the film around a sit-down interview with Dr. Mohanta, cut with the practice itself: the storefront, the themed rooms, the screens and the Starcomm team at work. Her best lines come up as full-screen quotes in the clinic's own colours.",
+        "videos": [
+            "https://player.vimeo.com/video/1257534454?badge=0&autopause=0&player_id=0&app_id=58479"
+        ],
+        "images": [
+            "starcomm/1.jpg",
+            "starcomm/2.jpg",
+            "starcomm/3.jpg",
+            "starcomm/4.jpg",
+            "starcomm/5.jpg",
+            "starcomm/6.jpg",
+            "starcomm/7.jpg",
+            "starcomm/8.jpg",
+            "starcomm/9.jpg",
+            "starcomm/10.jpg",
+            "starcomm/11.jpg",
+            "starcomm/12.jpg",
+            "starcomm/13.jpg",
+            "starcomm/14.jpg",
+            "starcomm/15.jpg"
+        ]
+    },
+    {
         "id": "danielle-&-nick",
         "title": "Danielle & Nick",
         "description": "A surprise proposal at Cave Spring Vineyard.",
