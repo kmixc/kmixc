@@ -224,6 +224,14 @@
     display: block;
 }
 
+.wd-sites .is-lead {
+    grid-column: 1 / -1;
+}
+
+.wd-sites .is-lead .wd-site-frame {
+    aspect-ratio: 21 / 10;
+}
+
 .wd-site-frame {
     display: block;
     aspect-ratio: 2 / 1;

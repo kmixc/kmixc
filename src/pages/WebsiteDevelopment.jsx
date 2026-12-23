@@ -63,15 +63,16 @@ const timelineSteps = [
     },
 ];
 
-// Sites we've built, linking out to the live versions. Only the ones marked
-// `show` appear for now; the rest come back once they're refreshed.
+// Sites we've built, linking out to the live versions, newest first. Only the
+// ones marked `show` appear for now; the rest come back once they're refreshed.
+// With an odd number shown, the first runs full width.
 const websites = [
+    { href: 'https://cedonia.vercel.app/', image: CedoniaThumb, title: 'Cedonia', category: 'CNC machining', show: true },
     { href: 'https://www.aftrmrkt.club/', image: AftrmrktThumb, title: 'AFTRMRKT', category: 'Automotive culture' },
     { href: 'https://www.wolfflandscaping.ca/', image: WolffThumb, title: 'WOLFF', category: 'Landscape design', show: true },
     { href: 'https://millworx.vercel.app/', image: MillworxThumb, title: 'Millworx', category: 'Luxury millwork', show: true },
     { href: 'https://cgrcanada.com/', image: CGRThumb, title: 'CGR Canada', category: 'Architectural glasswork' },
     { href: 'https://www.kimscharacters.com/', image: KimsThumb, title: 'Kimscharacters', category: 'Events & entertainment' },
-    { href: 'https://cedonia.vercel.app/', image: CedoniaThumb, title: 'Cedonia', category: 'Construction & development' },
 ];
 
 const SHOWN_SITES = websites.filter((site) => site.show);
@@ -295,7 +296,11 @@ export default function WebsiteDevelopment() {
                     </div>
                     <ul className="wd-sites">
                         {SHOWN_SITES.map((site, i) => (
-                            <li key={site.title} style={{ '--i': i }}>
+                            <li
+                                key={site.title}
+                                style={{ '--i': i }}
+                                className={i === 0 && SHOWN_SITES.length % 2 === 1 ? 'is-lead' : undefined}
+                            >
                                 <a href={site.href} className="wd-site" target="_blank" rel="noopener noreferrer">
                                     <span className="wd-site-frame">
                                         <img src={site.image} alt={`The ${site.title} website`} loading="lazy" decoding="async" />
