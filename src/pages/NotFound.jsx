@@ -1,53 +1,72 @@
-import React from 'react'
-import "../css/NotFound.css"
-import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import '../css/Work.css'
+import '../css/NotFound.css'
 
 import Preloader from '../components/Preloader';
+import WorkHero, { prefersReducedMotion } from '../components/WorkHero.jsx';
+import Footer from '../components/Footer.jsx'
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Where to go instead, set out like the list view on the Work page.
+const LINKS = [
+    { label: "Projects", note: "Selected work", to: "/projects" },
+    { label: "Services", note: "What we make", to: "/services" },
+    { label: "About", note: "Who we are", to: "/about" },
+    { label: "Contact", note: "Get in touch", to: "/contact" },
+];
 
 export default function NotFound() {
+    const pageRef = useRef(null);
+    const sheetRef = useRef(null);
+
+    // The hero stays pinned (CSS sticky) while the sheet slides up over it;
+    // as it's covered, the hero sinks back and fades into the dark.
+    useEffect(() => {
+        const hero = pageRef.current?.querySelector('.work-hero');
+        const sheet = sheetRef.current;
+        if (!hero || !sheet || prefersReducedMotion()) return;
+
+        const tween = gsap.to(hero, {
+            scale: 0.92,
+            opacity: 0.25,
+            ease: 'none',
+            scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top top', scrub: true },
+        });
+
+        return () => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+        };
+    }, []);
 
     return (
-        <div className='not-found-section' data-navbar-theme="dark">
+        <div ref={pageRef} className='work-page not-found-page'>
             <Preloader />
-            <div className='not-found-info'>
-                <div className='section-one'>
-                    <div className="links">
-                        <Link to="/projects" className="item-link big-link">PROJECTS</Link>
-                        <Link to="/visual-content" className="item-link">VISUAL CONTENT</Link>
-                        <Link to="/website-development" className="item-link">WEBSITE DESIGN</Link>
-                    </div>
-                    <div>
-                        <Link to="/contact" className='email' id='hide-mobile'>OLIVER@KMIXC.COM</Link>
-                    </div>
-                    <div className='socials' id='hide-mobile'>
-                        <a href="https://instagram.com/kmixcvisuals" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.linkedin.com/in/oliver-kmiec-5b601b1b0/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://www.youtube.com/@kmixc" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    </div>
-                </div>
+            <WorkHero words={["Page", "not found"]} />
 
-                <div className='middle-mobile' id='hide-desktop'>
-                    <Link to="/contact" className='email'>OLIVER@KMIXC.COM</Link>
-                    <div className='socials'>
-                        <a href="https://instagram.com/kmixcvisuals" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.linkedin.com/in/oliver-kmiec-5b601b1b0/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://www.youtube.com/@kmixc" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    </div>
+            <section ref={sheetRef} className="not-found-sheet" data-navbar-theme="light" aria-label="Where to go instead">
+                <div className="best-work-head">
+                    <h2>404</h2>
+                    <p>This page doesn't exist, or it has moved. Here's where to go instead.</p>
                 </div>
+                <ol className="work-list">
+                    {LINKS.map((link, i) => (
+                        <li key={link.to} style={{ "--i": i }}>
+                            <a href={link.to} className="work-row">
+                                <span className="work-row-num">{String(i + 1).padStart(2, "0")}</span>
+                                <span className="work-row-title">{link.label}</span>
+                                <span className="work-row-cat">{link.note}</span>
+                                <span className="work-row-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </section>
 
-                <div className='section-two'>
-                    <div className="links">
-                        <Link to="/about" className="item-link">ABOUT</Link>
-                        <Link to="/contact" className="item-link">CONTACT</Link>
-                    </div>
-                    <div className="bottom">
-                        {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-                        <a href="#">PRIVACY POLICY</a>
-                        {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-                        <a href="#">COMMERCIAL COPYRIGHT</a>
-                    </div>
-                </div>
-            </div>
+            <Footer dark />
         </div>
     )
 }
