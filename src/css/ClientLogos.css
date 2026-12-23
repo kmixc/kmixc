@@ -1,0 +1,30 @@
+/* Client logos at an even visual size (home logo wall and About).
+   Each logo's --w is the square root of its aspect ratio (see
+   src/data/clientLogos.js), so wide wordmarks sit shorter and round
+   badges taller, and every mark covers about the same area. */
+
+.trusted-logos img.client-logo,
+.about-clients-grid img.client-logo {
+    --logo-base: clamp(34px, 4.2vw, 62px);
+    width: calc(var(--logo-base) * var(--w, 2));
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    justify-self: center;
+}
+
+/* Phones: two per row, so each logo can be read at a glance. */
+@media (max-width: 560px) {
+    .trusted-logos,
+    .about-clients-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 24px;
+    }
+
+    .trusted-logos img.client-logo,
+    .about-clients-grid img.client-logo {
+        --logo-base: 54px;
+    }
+}

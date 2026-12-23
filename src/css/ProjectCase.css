@@ -1,0 +1,184 @@
+/* ── How a project comes together (home and About) ──
+   One real job (Millworx) in three frames, in the Work page's language:
+   dark, Inter Tight, the stills doing the talking. Frames widen from the
+   brief to the finished library. */
+
+.home-case {
+    --case-bg: #111;
+    --case-ink: #F7F5F0;
+    --case-muted: rgba(247, 245, 240, 0.62);
+    --case-rule: rgba(247, 245, 240, 0.12);
+    --case-pad: clamp(16px, 2.8vw, 40px);
+    --case-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    padding: clamp(96px, 10vw, 150px) var(--case-pad) clamp(96px, 10vw, 150px);
+    background: var(--case-bg);
+    color: var(--case-ink);
+    font-family: "Inter Tight", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.home-case ::selection {
+    background: #ff7000;
+    color: #111;
+}
+
+.home-case-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: clamp(36px, 4vw, 60px);
+}
+
+.home-case-head h2 {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: clamp(40px, 4.4vw, 68px);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+    color: var(--case-ink);
+}
+
+.home-case-head p {
+    justify-self: end;
+    max-width: 420px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--case-muted);
+}
+
+.home-case-steps {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr 1.5fr;
+    gap: clamp(12px, 1.2vw, 20px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-case-frame {
+    position: relative;
+    height: clamp(260px, 30vw, 520px);
+    margin: 0 0 clamp(18px, 1.8vw, 26px);
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1c1c1c;
+    clip-path: inset(14% 0 0 0 round 4px);
+    transition: clip-path 1.4s var(--case-ease);
+    transition-delay: calc(var(--i, 0) * 0.14s);
+}
+
+.home-case-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    transition: transform 1.8s var(--case-ease);
+    transition-delay: calc(var(--i, 0) * 0.14s);
+}
+
+.home-case.is-in .home-case-frame {
+    clip-path: inset(0 0 0 0 round 4px);
+}
+
+.home-case.is-in .home-case-frame img {
+    transform: scale(1);
+}
+
+.home-case-step h3 {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: clamp(20px, 1.7vw, 26px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--case-ink);
+}
+
+.home-case-step p {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--case-muted);
+}
+
+.home-case-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(40px, 4vw, 64px);
+    padding-top: clamp(20px, 2vw, 28px);
+    border-top: 1px solid var(--case-rule);
+}
+
+.home-case-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--case-ink);
+    font-size: clamp(20px, 1.7vw, 26px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.home-case-link span {
+    transition: transform 0.4s var(--case-ease);
+}
+
+.home-case-link:hover span {
+    transform: translateX(6px);
+}
+
+.home-case-link:focus-visible {
+    outline: 1px solid rgba(247, 245, 240, 0.5);
+    outline-offset: 6px;
+}
+
+@media (max-width: 900px) {
+    .home-case-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .home-case-head p {
+        justify-self: start;
+    }
+
+    .home-case-steps {
+        grid-template-columns: 1fr;
+        gap: clamp(36px, 8vw, 56px);
+    }
+
+    .home-case-frame {
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .home-case-frame,
+    .home-case-frame img {
+        transition-delay: 0s;
+    }
+
+    .home-case-foot {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-case-frame {
+        clip-path: none;
+        transition: none;
+    }
+
+    .home-case-frame img {
+        transform: none;
+        transition: none;
+    }
+}

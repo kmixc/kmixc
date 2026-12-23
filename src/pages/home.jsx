@@ -7,67 +7,14 @@ import Video from '../img/backgrounds/Website_Banner_2026.mp4'
 import ProjectsMarquee from '../components/projectsMarquee.jsx'
 import Footer from '../components/Footer.jsx'
 import Preloader from '../components/Preloader.jsx';
+import ProjectCase from '../components/ProjectCase.jsx';
 
 //IMAGES
-import ProcessVisualOne from '../img/client_imgs/Event.jpg'
-import ProcessVisualTwo from '../img/client_imgs/Millworx-1.jpg'
-import ProcessVisualThree from '../img/client_imgs/RX7.jpg'
 import TeamFeatureImage from '../img/team/bts_1.jpg'
 
 //CLIENT LOGOS
-import PycLogo from '../img/client_logos/pyc_logo.png'
-import FPLogo from '../img/client_logos/facilityplus_logo.png'
-import LululemonLogo from '../img/client_logos/lululemon_logo.png'
-import MillworxLogo from '../img/client_logos/millworx_logo.png'
-import CGRLogo from '../img/client_logos/customglassrailings_logo.png'
-import RoundLogo from '../img/client_logos/9round_kickboxing_logo.png'
-import OdinLogo from '../img/client_logos/odin_logo.png'
-import NBOLogo from '../img/client_logos/NBO_logo.png'
-import ImportFestLogo from '../img/client_logos/importfest_logo.png'
-import RWBLogo from '../img/client_logos/rwb_logo.png'
-import MckillansLogo from '../img/client_logos/mckillans_logo.png'
-import UndergroundLogo from '../img/client_logos/underground_logo.png'
-import CPCCLogo from '../img/client_logos/CPCC_logo.png'
-import OrbisLogo from '../img/client_logos/orbis_logo.png'
-
-const processItems = [
-    {
-        number: '01',
-        title: 'Define.',
-        lead: 'Building the foundation for your story.',
-        points: [
-            'Brand Discovery',
-            'Creative Strategy',
-            'Project Planning'
-        ],
-        image: ProcessVisualOne,
-        alt: 'Event coverage project still'
-    },
-    {
-        number: '02',
-        title: 'Produce.',
-        lead: 'Creating visuals with intention.',
-        points: [
-            'Cinematic Video',
-            'Professional Photography',
-            'Precision Editing'
-        ],
-        image: ProcessVisualTwo,
-        alt: 'Millworx production project still'
-    },
-    {
-        number: '03',
-        title: 'Refine.',
-        lead: 'Delivering work that performs.',
-        points: [
-            'Optimized Assets',
-            'Website Integration',
-            'Content Management'
-        ],
-        image: ProcessVisualThree,
-        alt: 'Automotive filming project still'
-    }
-]
+import { CLIENT_LOGOS, logoWidth } from '../data/clientLogos';
+import '../css/ClientLogos.css';
 
 const Home = () => {
     const [videoLoaded, setVideoLoaded] = useState(false);
@@ -111,21 +58,16 @@ const Home = () => {
                 <p className="trusted-label">SUPPORTED BY</p>
 
                 <div className="trusted-logos">
-                    <img src={PycLogo} alt="PYC Logo" loading="lazy" />
-                    <img src={FPLogo} alt="FacilityPlus Logo" loading="lazy" />
-                    <img src={LululemonLogo} alt="Lululemon Logo" loading="lazy" />
-                    <img src={MillworxLogo} alt="Millworx Logo" loading="lazy" />
-                    <img src={CGRLogo} alt="Custom Glass Railings Logo" loading="lazy" />
-                    <img src={RoundLogo} alt="9Round Kickboxing Logo" loading="lazy" />
-                    <img src={OdinLogo} alt="Odin Logo" loading="lazy" />
-                    <img src={NBOLogo} alt="NBO Logo" loading="lazy" />
-                    <img src={ImportFestLogo} alt="Import Fest Logo" loading="lazy" />
-                    <img src={RWBLogo} alt="RWB Logo" loading="lazy" />
-                    <img src={MckillansLogo} alt="Mckillans Logo" loading="lazy" />
-                    <img src={UndergroundLogo} alt="Underground Logo" loading="lazy" />
-                    <img src={CPCCLogo} alt="CPCC Logo" loading="lazy" />
-                    <img src={OrbisLogo} alt="Orbis Logo" loading="lazy" />
-
+                    {CLIENT_LOGOS.map((logo) => (
+                        <img
+                            key={logo.name}
+                            src={logo.src}
+                            alt={logo.name}
+                            className="client-logo"
+                            style={{ '--w': logoWidth(logo.aspect) }}
+                            loading="lazy"
+                        />
+                    ))}
                 </div>
             </div>
 
@@ -151,34 +93,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <div className="process-section" data-navbar-theme="dark">
-                <div className="process-header">
-                    <p className="process-kicker">Our Process</p>
-                    <h2>From vision to <span>impact</span>.</h2>
-                </div>
-
-                <div className="process-grid">
-                    {processItems.map((item, index) => (
-                        <div
-                            key={item.number}
-                            className="process-item"
-                        >
-                            <div className="process-title-row">
-                                <span className="process-number">{item.number}</span>
-                                <h3>{item.title}</h3>
-                            </div>
-
-                            <p className="process-lead">{item.lead}</p>
-
-                            <ul>
-                                {item.points.map((point) => (
-                                    <li key={point}>{point}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
-            </div>
+            <ProjectCase />
 
 
             <div className="contact-section" data-navbar-theme="light">

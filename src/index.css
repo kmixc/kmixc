@@ -124,8 +124,6 @@ html {
   margin: auto 150px;
 }
 
-
-
 .hero-title {
   font-family: "Arimo", sans-serif; /* kept: the home hero headline */
   text-transform: uppercase;
@@ -225,7 +223,6 @@ html {
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
-
 .projects-section-home {
   padding: 100px 0;
   text-align: center;
@@ -310,130 +307,6 @@ html {
 
 .home-story-button {
   border-color: rgba(247, 245, 240, 0.28);
-}
-
-/* Home Process Section */
-.process-section {
-  padding: 96px 40px 110px;
-  background-color: #F7F5F0;
-}
-
-.process-header {
-  max-width: 1500px;
-  margin: 0 auto 56px;
-}
-
-.process-kicker {
-  margin-bottom: 18px;
-  font-size: 0.88rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(27, 36, 29, 0.6);
-}
-
-.process-header h2 {
-  margin: 0;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(2.4rem, 4vw, 4.4rem);
-  line-height: 0.98;
-  font-weight: 400;
-  color: #1b241d;
-}
-
-.process-header h2 span {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-weight: 400;
-  color: #ff7000;
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 clamp(32px, 4vw, 64px);
-  max-width: 1500px;
-  margin: 0 auto;
-}
-
-.process-item {
-  padding: 24px 0 28px;
-  border-top: 1px solid rgba(27, 36, 29, 0.2);
-  border-bottom: 1px solid rgba(27, 36, 29, 0.2);
-}
-
-.process-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  margin-bottom: 10px;
-}
-
-.process-number {
-  min-width: 40px;
-  font-size: 1.9rem;
-  line-height: 1;
-  font-weight: 800;
-  color: #ff7000;
-  transition: color 0.25s ease, transform 0.25s ease;
-}
-
-
-
-.process-item h3 {
-  margin: 0;
-  font-size: clamp(2.2rem, 3vw, 3.8rem);
-  line-height: 0.98;
-  color: #1b241d;
-  text-transform: uppercase;
-}
-
-.process-lead {
-  margin: 0 0 14px 58px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #1b241d;
-  text-transform: uppercase;
-}
-
-.process-item ul {
-  list-style: disc;
-  padding-left: 74px;
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.process-item li {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: rgba(27, 36, 29, 0.74);
-}
-
-.process-item li::marker {
-  color: #5d6f40;
-}
-
-.process-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 180px;
-  padding: 15px 32px;
-  border-radius: 999px;
-  background: #1b241d;
-  border: 1px solid #1b241d;
-  color: #fbf7ee;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-}
-
-.process-cta:hover {
-  background: transparent;
-  color: #1b241d;
-  transform: translateY(-2px);
 }
 
 /* ContactSection.css */
@@ -571,10 +444,6 @@ html {
     transition: opacity 0.3s ease, filter 0.3s ease;
   }
 
-  .process-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 36px;
-  }
 }
 
 @media (max-width: 1024px) {
@@ -636,14 +505,6 @@ html {
     margin-left: 40px;
     margin-right: 40px;
     padding: 56px 0;
-  }
-
-  .process-section {
-    padding: 48px 24px 72px;
-  }
-
-  .process-grid {
-    grid-template-columns: 1fr;
   }
 
   .contact-section {
@@ -765,48 +626,6 @@ html {
     margin: 22px 0 28px;
     font-size: 0.95rem;
     line-height: 1.65;
-  }
-
-  .process-section {
-    padding: 56px 18px 64px;
-  }
-
-  .process-header {
-    margin-bottom: 32px;
-  }
-
-  .process-copy {
-    padding: 8px 0 0;
-  }
-
-  .process-item {
-    padding: 20px 0 24px;
-  }
-
-  .process-title-row {
-    gap: 14px;
-  }
-
-  .process-number {
-    min-width: 32px;
-    font-size: 1.45rem;
-  }
-
-  .process-item h3 {
-    font-size: 2.05rem;
-  }
-
-  .process-lead {
-    margin-left: 46px;
-    font-size: 0.96rem;
-  }
-
-  .process-item ul {
-    padding-left: 60px;
-  }
-
-  .process-item li {
-    font-size: 0.9rem;
   }
 
   .contact-section {
@@ -1005,33 +824,6 @@ html {
     width: auto;
     align-self: flex-start;
     text-align: center;
-  }
-
-  .process-section {
-    padding: 32px 14px 48px;
-  }
-
-  .process-title-row {
-    display: grid;
-    grid-template-columns: 32px 1fr;
-    align-items: start;
-  }
-
-  .process-item h3 {
-    font-size: 1.8rem;
-  }
-
-  .process-lead {
-    margin-left: 0;
-    font-size: 0.88rem;
-  }
-
-  .process-item ul {
-    padding-left: 18px;
-  }
-
-  .process-cta {
-    width: 100%;
   }
 
   .contact-section .content {
