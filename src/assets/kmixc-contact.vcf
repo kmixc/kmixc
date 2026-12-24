@@ -2,12 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 FN;CHARSET=UTF-8:Oliver Kmiec
 N;CHARSET=UTF-8:Kmiec;Oliver;;;
-EMAIL;CHARSET=UTF-8;type=HOME,INTERNET:oliver.kmixc@gmail.com
+EMAIL;CHARSET=UTF-8;type=WORK,INTERNET:oliver@kmixc.com
 TEL;TYPE=CELL:+16474017166
-TITLE;CHARSET=UTF-8:Digital Manager
-ROLE;CHARSET=UTF-8:Digital Manager
-ORG;CHARSET=UTF-8:Kmixc Visuals
-URL;CHARSET=UTF-8:www.kmixc.com
+TITLE;CHARSET=UTF-8:Founder & Creative Director
+ROLE;CHARSET=UTF-8:Founder & Creative Director
+ORG;CHARSET=UTF-8:Kmixc Studio
+URL;CHARSET=UTF-8:https://www.kmixc.com
 ADR;TYPE=work:;;Toronto;;;;
-REV:2025-04-22T22:47:07.284Z
+REV:2026-12-24T12:00:00.000Z
 END:VCARD

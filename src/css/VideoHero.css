@@ -52,13 +52,13 @@
 @media (max-width: 560px) {
     /* The frame narrows the hero, so the title steps down to keep two lines. */
     .video-hero.is-framed .work-hero-title {
-        font-size: 15.5vw;
+        font-size: 18vw;
     }
 }
 
 @media (max-width: 768px) {
     .video-hero {
-        height: 82svh;
+        height: 100svh;
         min-height: 520px;
     }
 }

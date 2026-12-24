@@ -10,7 +10,7 @@
     --work-muted: rgba(247, 245, 240, 0.58);
     --work-rule: rgba(247, 245, 240, 0.12);
     --work-accent: #ff7000;
-    --work-pad: clamp(16px, 2.8vw, 40px);
+    --work-pad: clamp(20px, 2.8vw, 40px);
     --work-ease: cubic-bezier(0.16, 1, 0.3, 1);
     background: var(--work-bg);
     color: var(--work-ink);
@@ -90,8 +90,9 @@
     background: linear-gradient(180deg,
             rgba(17, 17, 17, 0.55) 0%,
             rgba(17, 17, 17, 0) 20%,
-            rgba(17, 17, 17, 0) 55%,
-            rgba(17, 17, 17, 0.78) 100%);
+            rgba(17, 17, 17, 0) 45%,
+            rgba(17, 17, 17, 0.5) 75%,
+            rgba(17, 17, 17, 0.84) 100%);
 }
 
 .work-hero-title {
@@ -115,14 +116,14 @@
 .work-hero-word {
     display: block;
     overflow: hidden;
-    /* Tight tracking pulls the last letter past its box; keep it unclipped. */
-    padding: 0 0.06em 0.06em 0;
-    margin-right: -0.06em;
+    /* Room for the last letter's tight tracking and the tails of g and p;
+       the margins take it back so the layout doesn't move. */
+    padding: 0 0.06em 0.24em 0;
+    margin: 0 -0.06em -0.18em 0;
 }
 
 .work-hero-word > span {
     display: block;
-    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
     animation: workRise 1.2s var(--work-ease) both;
     animation-delay: var(--intro-delay, 0s);
 }
@@ -142,7 +143,7 @@
 }
 
 @keyframes workRise {
-    from { transform: translateY(105%); }
+    from { transform: translateY(135%); }
     to { transform: translateY(0); }
 }
 
@@ -656,7 +657,7 @@
 
 @media (max-width: 768px) {
     .work-hero {
-        height: 82svh;
+        height: 100svh;
         min-height: 520px;
     }
 
@@ -669,6 +670,8 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0;
+        /* Clear of the edge and the phone's browser bar. */
+        bottom: 40px;
         font-size: clamp(64px, 21vw, 120px);
     }
 

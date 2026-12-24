@@ -7,7 +7,7 @@
     --pd-ink: #F7F5F0;
     --pd-muted: rgba(247, 245, 240, 0.45);
     --pd-rule: rgba(247, 245, 240, 0.12);
-    --pd-pad: clamp(16px, 2.8vw, 40px);
+    --pd-pad: clamp(20px, 2.8vw, 40px);
     --pd-ease: cubic-bezier(0.16, 1, 0.3, 1);
     background: var(--pd-bg);
     color: var(--pd-ink);

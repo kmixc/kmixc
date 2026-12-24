@@ -1,9 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
-import Hamburger from "hamburger-react";
 import Logo from "../img/logos/logo-white_2.svg";
 import "../css/Navbar.css";
+
+const NAV_LINKS = [
+    { name: "Projects", path: "/projects" },
+    { name: "About", path: "/about" },
+    { name: "Visual Content", path: "/visual-content" },
+    { name: "Web Design", path: "/website-development" },
+    { name: "Contact", path: "/contact" }
+];
 
 const TRANSPARENT_COLOR = "rgba(0, 0, 0, 0)";
 
@@ -92,30 +99,23 @@ function getNavbarTheme() {
     return darkVotes >= Math.ceil(themeSamples.length / 2) ? "dark" : "light";
 }
 
-export default function Navbar() {
-    const location = useLocation();
-    const navLinks = [
-        { name: "About", path: "/about" },
-        { name: "Projects", path: "/projects" },
-        { name: "Visual Content", path: "/visual-content" },
-        { name: "Web Design", path: "/website-development" }
-    ];
-
+// `pathname` is the page on screen, which trails the address while the page
+// curtain closes, so an open menu stays put until it's covered.
+export default function Navbar({ pathname }) {
+    const currentIndex = NAV_LINKS.findIndex(link => link.path === pathname);
     const [menuOpen, setMenuOpen] = useState(false);
     const [menuVisible, setMenuVisible] = useState(false);
     const [navTheme, setNavTheme] = useState("light");
     const triggerRef = useRef(null);
-    const overlayRef = useRef(null);
     const menuRef = useRef(null);
-    const menuBrandRef = useRef(null);
-    const cursorGlowRef = useRef(null);
-    const closeButtonRef = useRef(null);
-    const footerRef = useRef(null);
-    const linkRefs = useRef([]);
+    const closeRef = useRef(null);
+    const timelineRef = useRef(null);
 
-    useEffect(() => {
+    // The new page is in place behind the curtain, so drop the menu at once.
+    useLayoutEffect(() => {
         setMenuOpen(false);
-    }, [location.pathname]);
+        setMenuVisible(false);
+    }, [pathname]);
 
     useEffect(() => {
         document.body.style.overflow = menuVisible ? "hidden" : "";
@@ -163,255 +163,134 @@ export default function Navbar() {
                 window.cancelAnimationFrame(frameId);
             }
         };
-    }, [location.pathname, menuVisible]);
+    }, [pathname, menuVisible]);
 
-    useEffect(() => {
-        if (!menuVisible || !menuRef.current || !cursorGlowRef.current) {
-            return undefined;
-        }
-
-        const menuElement = menuRef.current;
-        const glowElement = cursorGlowRef.current;
-        const moveX = gsap.quickTo(glowElement, "x", { duration: 0.18, ease: "power3.out" });
-        const moveY = gsap.quickTo(glowElement, "y", { duration: 0.18, ease: "power3.out" });
-
-        gsap.set(glowElement, {
-            xPercent: -50,
-            yPercent: -50,
-            opacity: 0,
-            scale: 0.7
-        });
-
-        const handlePointerEnter = event => {
-            const bounds = menuElement.getBoundingClientRect();
-            moveX(event.clientX - bounds.left);
-            moveY(event.clientY - bounds.top);
-            gsap.to(glowElement, { opacity: 0.65, scale: 1, duration: 0.22, ease: "power2.out" });
-        };
-
-        const handlePointerMove = event => {
-            const bounds = menuElement.getBoundingClientRect();
-            moveX(event.clientX - bounds.left);
-            moveY(event.clientY - bounds.top);
-        };
-
-        const handlePointerLeave = () => {
-            gsap.to(glowElement, { opacity: 0, scale: 0.75, duration: 0.2, ease: "power2.out" });
-        };
-
-        menuElement.addEventListener("pointerenter", handlePointerEnter);
-        menuElement.addEventListener("pointermove", handlePointerMove);
-        menuElement.addEventListener("pointerleave", handlePointerLeave);
-
-        return () => {
-            menuElement.removeEventListener("pointerenter", handlePointerEnter);
-            menuElement.removeEventListener("pointermove", handlePointerMove);
-            menuElement.removeEventListener("pointerleave", handlePointerLeave);
-        };
-    }, [menuVisible]);
-
+    // Build the opening once the menu is on the page; closing plays it back.
     useLayoutEffect(() => {
-        if (!menuVisible || !triggerRef.current || !menuRef.current || !overlayRef.current) {
+        if (!menuVisible) {
             return undefined;
         }
 
-        const triggerBounds = triggerRef.current.getBoundingClientRect();
-        const linkElements = linkRefs.current.filter(Boolean);
-        const scaleX = triggerBounds.width / window.innerWidth;
-        const scaleY = triggerBounds.height / window.innerHeight;
-
-        gsap.killTweensOf([overlayRef.current, menuRef.current, menuBrandRef.current, closeButtonRef.current, footerRef.current, ...linkElements]);
-
-        if (menuOpen) {
-            gsap.set(overlayRef.current, { opacity: 0 });
-            gsap.set(menuRef.current, {
-                x: triggerBounds.left,
-                y: triggerBounds.top,
-                scaleX,
-                scaleY,
-                opacity: 1,
-                transformOrigin: "top left",
-                force3D: true
-            });
-            gsap.set(menuBrandRef.current, { opacity: 0, y: 16 });
-            gsap.set(closeButtonRef.current, { opacity: 0, y: -10 });
-            gsap.set(footerRef.current, { opacity: 0, y: 24 });
-            gsap.set(linkElements, { opacity: 0, y: 30 });
-
-            const openTimeline = gsap.timeline();
-            openTimeline
-                .to(overlayRef.current, {
-                    opacity: 1,
-                    duration: 0.22,
-                    ease: "power2.out"
-                }, 0)
-                .to(menuRef.current, {
-                    x: 0,
-                    y: 0,
-                    scaleX: 1,
-                    scaleY: 1,
-                    duration: 0.72,
-                    ease: "power2.inOut",
-                    force3D: true
-                }, 0)
-                .to(menuBrandRef.current, {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.24,
-                    ease: "power3.out"
-                }, 0.72)
-                .to(closeButtonRef.current, {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.2,
-                    ease: "power2.out"
-                }, 0.76)
-                .to(linkElements, {
-                    opacity: 1,
-                    y: 0,
-                    stagger: 0.05,
-                    duration: 0.38,
-                    ease: "power3.out"
-                }, 0.82)
-                .to(footerRef.current, {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.3,
-                    ease: "power3.out"
-                }, 0.96);
-
-            return () => openTimeline.kill();
-        }
-
-        gsap.set(overlayRef.current, { opacity: 1 });
-        gsap.set(menuRef.current, {
-            x: 0,
-            y: 0,
-            scaleX: 1,
-            scaleY: 1,
-            opacity: 1,
-            transformOrigin: "top left",
-            force3D: true
-        });
-
-        const closeTimeline = gsap.timeline({
-            onComplete: () => {
+        const menu = menuRef.current;
+        const trigger = triggerRef.current;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const timeline = gsap.timeline({
+            onReverseComplete: () => {
                 setMenuVisible(false);
+                trigger?.focus({ preventScroll: true });
             }
         });
 
-        closeTimeline
-            .to([footerRef.current, ...linkElements, menuBrandRef.current, closeButtonRef.current], {
-                opacity: 0,
-                y: 16,
-                duration: 0.18,
-                stagger: 0.03,
-                ease: "power2.in"
-            }, 0)
-            .to(menuRef.current, {
-                x: triggerBounds.left,
-                y: triggerBounds.top,
-                scaleX,
-                scaleY,
-                duration: 0.62,
-                ease: "power2.inOut",
-                force3D: true
-            }, 0.08)
-            .to(overlayRef.current, {
-                opacity: 0,
-                duration: 0.16,
-                ease: "power2.in"
-            }, 0.14);
-
-        return () => closeTimeline.kill();
-    }, [menuOpen, menuVisible]);
-
-    const toggleMenu = () => {
-        if (menuOpen) {
-            setMenuOpen(false);
-            return;
+        if (reduced) {
+            timeline.fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 });
+        } else {
+            timeline
+                .fromTo(menu, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.65, ease: "power3.inOut" })
+                .fromTo(menu.querySelectorAll(".menu-word > span"), { yPercent: 130 }, { yPercent: 0, duration: 0.8, stagger: 0.05, ease: "expo.out" }, 0.3)
+                .fromTo(menu.querySelectorAll(".menu-line, .menu-foot"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.5);
         }
+        timelineRef.current = timeline;
+        closeRef.current?.focus({ preventScroll: true });
 
+        return () => timeline.kill();
+    }, [menuVisible]);
+
+    const openMenu = () => {
         setMenuVisible(true);
         setMenuOpen(true);
     };
 
-    const closeMenu = () => setMenuOpen(false);
+    const closeMenu = () => {
+        setMenuOpen(false);
+        timelineRef.current?.timeScale(1.6).reverse();
+    };
+
+    // Other pages: leave the menu for the curtain to cover. This page: close it.
+    const followLink = path => {
+        if (path === pathname) {
+            closeMenu();
+        }
+    };
+
+    const handleMenuKeys = event => {
+        if (event.key === "Escape") {
+            closeMenu();
+            return;
+        }
+
+        if (event.key !== "Tab") {
+            return;
+        }
+
+        // Keep the keyboard inside the menu while it covers the page.
+        const items = menuRef.current.querySelectorAll("a, button");
+        const first = items[0];
+        const last = items[items.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
 
     return (
-        <div className={`navbar navbar--${menuVisible ? 'light' : navTheme}`}>
+        <div className={`navbar navbar--${navTheme}`}>
             <div className="navbar__bar">
-                <Link to="/" className="navbar__brand" aria-label="Kmixc Visuals home">
-                    <img src={Logo} alt="Kmixc Visuals" className="navbar__logo" />
+                <Link to="/" className="navbar__brand" aria-label="Kmixc Studio home">
+                    <img src={Logo} alt="" className="navbar__logo" />
                 </Link>
 
                 <button
                     ref={triggerRef}
                     type="button"
                     className="menu-btn"
-                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-label="Open menu"
                     aria-expanded={menuOpen}
-                    onClick={toggleMenu}
+                    onClick={openMenu}
                 >
-                    <Hamburger toggled={menuOpen} toggle={() => { }} size={28} rounded distance="sm" color="currentColor" />
+                    <span className="menu-btn__lines" aria-hidden="true" />
                 </button>
             </div>
 
             {menuVisible && (
-                <>
-                    <div ref={overlayRef} className="nav__overlay"></div>
+                <div ref={menuRef} className="menu" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={handleMenuKeys}>
+                    <div className="navbar__bar menu-top">
+                        <Link to="/" className="navbar__brand" aria-label="Kmixc Studio home" onClick={() => followLink("/")}>
+                            <img src={Logo} alt="" className="navbar__logo" />
+                        </Link>
 
-                    <div ref={menuRef} className="nav__menu">
-                        <div ref={cursorGlowRef} className="nav__cursorGlow" aria-hidden="true"></div>
+                        <button ref={closeRef} type="button" className="menu-close" onClick={closeMenu}>
+                            Close <span className="menu-close__icon" aria-hidden="true" />
+                        </button>
+                    </div>
 
-                        <div className="nav__menuTop">
-                            <Link ref={menuBrandRef} to="/" className="nav__menuBrand" onClick={closeMenu} aria-label="Kmixc Visuals home">
-                                <img src={Logo} alt="Kmixc Visuals" className="navbar__logo navbar__logo--menu" />
-                            </Link>
-
-                            <button
-                                ref={closeButtonRef}
-                                type="button"
-                                className="nav__closeButton"
-                                onClick={closeMenu}
-                                aria-label="Close navigation menu"
+                    <nav className="menu-links" aria-label="Main">
+                        {NAV_LINKS.map((link, i) => (
+                            <Link
+                                key={link.path}
+                                to={link.path}
+                                className="menu-link"
+                                aria-current={i === currentIndex ? "page" : undefined}
+                                onClick={() => followLink(link.path)}
                             >
-                                <span className="nav__closeIcon" aria-hidden="true">
-                                    <span></span>
-                                    <span></span>
-                                </span>
-                                <span className="nav__closeLabel">Close</span>
-                            </button>
-                        </div>
-
-                        <div className="nav__links">
-                            {navLinks.map((link, i) => {
-                                const isActive = location.pathname === link.path;
-
-                                return (
-                                    <Link
-                                        key={link.name}
-                                        to={link.path}
-                                        ref={element => {
-                                            linkRefs.current[i] = element;
-                                        }}
-                                        className={`nav__link${isActive ? " is-active" : ""}`}
-                                        onClick={closeMenu}
-                                    >
-                                        <span className="nav__linkInner">{link.name}</span>
-                                    </Link>
-                                );
-                            })}
-                        </div>
-
-                        <div ref={footerRef} className="nav__footer">
-                            <Link to="/contact" onClick={closeMenu} className="nav__menuButton">
-                                <span className="nav__menuButtonText">Let&apos;s connect</span>
-                                <span className="nav__menuButtonArrow" aria-hidden="true">&rarr;</span>
+                                <span className="menu-word"><span>{link.name}</span></span>
+                                <span className="menu-line" aria-hidden="true" />
                             </Link>
+                        ))}
+                    </nav>
+
+                    <div className="menu-foot">
+                        <a href="mailto:oliver@kmixc.com">oliver@kmixc.com</a>
+                        <div>
+                            <a href="https://instagram.com/kmixcvisuals" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a href="https://www.linkedin.com/in/oliver-kmiec-5b601b1b0/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://www.youtube.com/@kmixc" target="_blank" rel="noopener noreferrer">YouTube</a>
                         </div>
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

@@ -1,85 +1,44 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import '../css/Work.css';
 import '../css/ContactCard.css';
 
-import IMG from '../img/logos/kmixc-studio.png'
-import VCF from '../assets/kmixc-contact.vcf'
+import Headshot from '../img/team/headshot-card.jpg';
+import VCF from '../assets/kmixc-contact.vcf';
+import Footer from '../components/Footer.jsx';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEnvelope, faGlobe, faPhone, faUserPlus } from '@fortawesome/free-solid-svg-icons';
-import { faInstagram } from '@fortawesome/free-brands-svg-icons';
-
-//COMPONENTS
-import Footer from '../components/Footer.jsx'
-
+// Opened by tapping Oliver's NFC card, so it's built for a phone: who this is,
+// one button to save the contact, and everything else a tap away.
+// The saved details live in src/assets/kmixc-contact.vcf; keep the two in step.
 export default function ContactCard() {
     return (
-        <div>
-            <div className="qr-card-wrapper">
-                <div className="qr-card">
-                    <section className="about">
-                        <img
-                            src={IMG}
-                            alt="Oliver Kmiec"
-                            className="profile-pic"
-                        />
-                        <div className="text">
-                            <h2>Kmixc Studio</h2>
-                            <p className="title">Founder</p>
-                        </div>
-                        <p>Your one-stop shop for all digital marketing needs.</p>
-                    </section>
-
-
-                    <div className="action-list">
-                        <a href={VCF} download className="action-item">
-                            <FontAwesomeIcon icon={faUserPlus} size='xl' />
-                            <div>
-                                <strong>Add to Contacts</strong>
-                            </div>
-                        </a>
-
-                        <a href="tel:+16474017166" className="action-item">
-                            <FontAwesomeIcon className='' icon={faPhone} size='xl' />
-                            <div>
-                                <strong>Call now</strong>
-                                <div className="subtext">+1 647-401-7166</div>
-                            </div>
-                        </a>
-
-                        <a href="https://kmixc.com" target="_blank" rel="noreferrer" className="action-item">
-                            <FontAwesomeIcon icon={faGlobe} size='xl' />
-                            <div>
-                                <strong>Website</strong>
-                            </div>
-                        </a>
-
-                        <a href="mailto:oliver.kmixc@gmail.com" className="action-item">
-                            <FontAwesomeIcon icon={faEnvelope} size='xl' />
-                            <div>
-                                <strong>Email Me</strong>
-                                <div className="subtext">oliver.kmixc@gmail.com</div>
-                            </div>
-                        </a>
-
-                        <a href="https://instagram.com/kmixcstudio" target="_blank" rel="noreferrer" className="action-item">
-                            <FontAwesomeIcon icon={faInstagram} size='xl' />
-                            <div>
-                                <strong>Instagram</strong>
-                                <div className="subtext">@kmixcstudio</div>
-                            </div>
-                        </a>
-
-                        <a href="https://instagram.com/kmixcvisuals" target="_blank" rel="noreferrer" className="action-item">
-                            <FontAwesomeIcon icon={faInstagram} size='xl' />
-                            <div>
-                                <strong>Instagram</strong>
-                                <div className="subtext">@kmixcvisuals</div>
-                            </div>
-                        </a>
+        <div className="work-page card-page">
+            <main className="card-main" data-navbar-theme="dark">
+                <div className="card-photo">
+                    <img src={Headshot} alt="Oliver Kmiec" />
+                    <div className="card-name">
+                        <h1>Oliver Kmiec</h1>
+                        <p>Founder &amp; Creative Director, Kmixc Studio</p>
                     </div>
                 </div>
-            </div>
-            <Footer />
+
+                <div className="card-details">
+                    <p className="card-lede">Video, photography and websites, made to perform.</p>
+
+                    <a href={VCF} download="Oliver Kmiec.vcf" className="card-save">
+                        Save my contact <span aria-hidden="true">+</span>
+                    </a>
+
+                    <ul className="card-list">
+                        <li><a href="tel:+16474017166"><span>Call</span> 647-401-7166</a></li>
+                        <li><a href="mailto:oliver@kmixc.com"><span>Email</span> oliver@kmixc.com</a></li>
+                        <li><a href="https://instagram.com/kmixcstudio" target="_blank" rel="noopener noreferrer"><span>Instagram</span> @kmixcstudio</a></li>
+                        <li><a href="https://instagram.com/kmixcvisuals" target="_blank" rel="noopener noreferrer"><span>Instagram</span> @kmixcvisuals</a></li>
+                        <li><Link to="/projects"><span>Work</span> See our projects</Link></li>
+                    </ul>
+                </div>
+            </main>
+            <Footer dark />
         </div>
-    )
+    );
 }

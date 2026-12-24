@@ -1,295 +1,273 @@
+/* ── Navbar ──
+   The logo and menu button float over every page. Navbar.jsx switches them
+   between light and dark to suit the section underneath. */
+
 .navbar {
-    --nav-pad-x: 35px;
-    --nav-pad-y: 26px;
-    --navbar-foreground: #ffffff;
-    --navbar-logo-filter: none;
+    --nav-pad: clamp(20px, 2.8vw, 40px);
+    --nav-ink: #fff;
+    --nav-logo-filter: none;
+    --nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: fixed;
-    inset: 0 0 auto 0;
+    inset: 0 0 auto;
     z-index: 30;
+    padding: 26px var(--nav-pad) 0;
     pointer-events: none;
-    padding: var(--nav-pad-y) var(--nav-pad-x) 0;
+    font-family: "Inter Tight", sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .navbar--dark {
-    --navbar-foreground: #111111;
-    --navbar-logo-filter: invert(1);
-}
-
-.navbar--light {
-    --navbar-foreground: #ffffff;
-    --navbar-logo-filter: none;
+    --nav-ink: #111;
+    --nav-logo-filter: invert(1);
 }
 
 .navbar__bar {
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    pointer-events: none; /* only the logo and menu button catch clicks */
-    padding: 10px;
+    padding: 10px 0;
 }
 
 .navbar__brand {
     display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    pointer-events: auto;
-}
-
-.nav__menuBrand {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
+    /* The logo file has a little empty space on its left. */
+    margin-left: -3px;
     pointer-events: auto;
 }
 
 .navbar__logo {
     width: auto;
     height: 70px;
-    object-fit: contain;
-    filter: var(--navbar-logo-filter);
+    filter: var(--nav-logo-filter);
     transition: filter 0.2s ease;
 }
 
-.navbar__logo--menu {
-    height: 60px;
-}
-
 .menu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 52px;
-    min-height: 52px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-right: -12px;
     padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--navbar-foreground);
+    border: 0;
+    background: none;
+    color: var(--nav-ink);
     cursor: pointer;
     pointer-events: auto;
     transition: color 0.2s ease;
 }
 
-.nav__overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(16, 16, 16, 0.1);
-    z-index: 39;
+.menu-btn__lines,
+.menu-btn__lines::before,
+.menu-btn__lines::after {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.4s var(--nav-ease);
 }
 
-.nav__menu {
+.menu-btn__lines {
+    position: relative;
+}
+
+.menu-btn__lines::before,
+.menu-btn__lines::after {
+    content: "";
+    position: absolute;
+    transform: translateY(-8px);
+}
+
+.menu-btn__lines::after {
+    transform: translateY(8px);
+}
+
+.menu-btn:hover .menu-btn__lines::before {
+    transform: translateY(-10px);
+}
+
+.menu-btn:hover .menu-btn__lines::after {
+    transform: translateY(10px);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* ── The open menu ── */
+
+.menu {
+    --nav-logo-filter: invert(1);
     position: fixed;
     inset: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: var(--nav-pad-y) var(--nav-pad-x) 40px;
+    gap: clamp(16px, 3vh, 36px);
+    padding: 26px var(--nav-pad) clamp(20px, 3vh, 32px);
+    overflow-y: auto;
     background: #ff7000;
-    color: #ffffff;
-    z-index: 40;
+    color: #111;
     pointer-events: auto;
-    overflow: hidden;
-    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.12);
-    will-change: transform, opacity;
-    backface-visibility: hidden;
 }
 
-.nav__cursorGlow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 0 72px 24px rgba(255, 255, 255, 0.38);
-    filter: blur(6px);
-    z-index: 0;
+.menu a,
+.menu button {
+    color: #111;
+    text-decoration: none;
 }
 
-.nav__menuTop {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 1;
-}
-
-.nav__closeButton {
+.menu-close {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    justify-content: center;
-    border: none;
-    background: transparent;
+    gap: 14px;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     cursor: pointer;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.82rem;
-    font-weight: 700;
 }
 
-.nav__closeIcon {
-    width: 20px;
-    height: 20px;
+.menu-close__icon {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 28px;
+    height: 28px;
+    transition: transform 0.5s var(--nav-ease);
 }
 
-.nav__closeIcon span {
+.menu-close__icon::before,
+.menu-close__icon::after {
+    content: "";
     position: absolute;
-    width: 18px;
-    height: 1.5px;
-    background: #ffffff;
-}
-
-.nav__closeIcon span:first-child {
+    top: 13px;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: currentColor;
     transform: rotate(45deg);
 }
 
-.nav__closeIcon span:last-child {
+.menu-close__icon::after {
     transform: rotate(-45deg);
 }
 
-.nav__closeLabel {
-    display: inline-block;
+.menu-close:hover .menu-close__icon {
+    transform: rotate(90deg);
 }
 
-.nav__links {
-    width: 100%;
-    margin: auto 0;
+.menu-links {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 16px;
-    text-align: right;
-    padding-right: 30px;
-    position: relative;
-    z-index: 1;
+    margin-top: auto;
 }
 
-.nav__link {
-    text-decoration: none;
-    color: #ffffff;
-    display: inline-flex;
-    justify-content: flex-end;
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    margin-bottom: -0.02em;
+    transition: opacity 0.35s ease;
 }
 
-.nav__linkInner {
-    display: inline-block;
-    position: relative;
-    font-family: "Inter Tight", sans-serif;
-    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+.menu-word {
+    display: block;
+    flex: none;
+    overflow: hidden;
+    font-size: clamp(40px, min(8.4vw, 12.4vh), 136px);
+    /* Room for the g and j, and the last letter's tight tracking. */
+    padding: 0.04em 0.06em 0.24em 0;
+    margin-bottom: -0.16em;
+}
+
+.menu-word > span {
+    display: block;
     font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.05em;
-    color: #ffffff;
-    transition: color 0.25s ease, transform 0.25s ease;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-.nav__linkInner::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.16em;
-    width: 100%;
+/* The split titles' line: drawn beside this page, and whatever you point at. */
+.menu-line {
+    flex: 1;
     height: 2px;
-    background: currentColor;
+    background: #111;
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.3s ease;
+    transition: transform 0.6s var(--nav-ease);
 }
 
-.nav__link:hover .nav__linkInner,
-.nav__link.is-active .nav__linkInner {
-    color: #161616;
-    transform: translateX(-10px);
-}
-
-.nav__link:hover .nav__linkInner::after,
-.nav__link.is-active .nav__linkInner::after {
+.menu-link[aria-current] .menu-line,
+.menu-link:focus-visible .menu-line {
     transform: scaleX(1);
 }
 
-.nav__footer {
-    width: 100%;
-    margin: 40px 0 0;
+@media (hover: hover) {
+    .menu-links:hover .menu-link:not(:hover) {
+        opacity: 0.4;
+    }
+
+    .menu-links:hover .menu-link:not(:hover) .menu-line {
+        transform: scaleX(0);
+    }
+
+    .menu-link:hover .menu-line {
+        transform: scaleX(1);
+    }
+}
+
+.menu-foot {
     display: flex;
-    justify-content: flex-end;
-    text-align: right;
-    padding-right: 30px;
-    position: relative;
-    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(17, 17, 17, 0.35);
 }
 
-.nav__menuButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 1.45rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    transition: color 0.25s ease, transform 0.25s ease;
+.menu-foot > div {
+    display: flex;
+    gap: 24px;
 }
 
-.nav__menuButtonText {
-    text-decoration: underline;
-    text-underline-offset: 8px;
+.menu-foot a {
+    padding: 4px 0;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    background: linear-gradient(#111, #111) left bottom / 0 1px no-repeat;
+    transition: background-size 0.4s var(--nav-ease);
 }
 
-.nav__menuButtonArrow {
-    display: inline-block;
+.menu-foot a:hover {
+    background-size: 100% 1px;
 }
 
-.nav__menuButton:hover {
-    color: #161616;
-    transform: translateX(-6px);
+@media (max-width: 860px) {
+    .menu-word {
+        font-size: clamp(36px, min(13.4vw, 11vh), 96px);
+    }
 }
 
 @media (max-width: 768px) {
-    .navbar {
-        --nav-pad-x: 35px;
-        --nav-pad-y: 18px;
-        padding: var(--nav-pad-y) var(--nav-pad-x) 0;
+    .navbar,
+    .menu {
+        padding-top: 18px;
     }
 
     .navbar__logo {
         height: 52px;
     }
+}
 
-    .nav__menu {
-        padding: var(--nav-pad-y) var(--nav-pad-x) 28px;
-    }
-
-    .navbar__logo--menu {
-        height: 48px;
-    }
-
-    .nav__links {
-        gap: 12px;
-    }
-
-    .nav__linkInner {
-        font-size: clamp(2rem, 9vw, 3.3rem);
-    }
-
-    .nav__footer {
-        margin-top: 36px;
-    }
-
-    .nav__menuButton {
-        font-size: 1.16rem;
-    }
-
-    .nav__closeButton {
-        font-size: 0.72rem;
+@media (prefers-reduced-motion: reduce) {
+    .menu *,
+    .menu-btn * {
+        transition: none;
     }
 }

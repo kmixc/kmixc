@@ -43,15 +43,9 @@
     font-size: clamp(56px, 8.4vw, 150px);
 }
 
-/* No photos behind the title here, so no shadow: the word masks would
-   clip it into visible boxes over the glow. */
-.wd-hero .work-hero-word > span {
-    text-shadow: none;
-}
-
 @media (max-width: 768px) {
     .wd-hero {
-        height: 82svh;
+        height: 100svh;
         min-height: 520px;
     }
 
@@ -240,7 +234,8 @@
     background: #1c1c1c;
 }
 
-.wd-site-frame img {
+.wd-site-frame img,
+.wd-site-frame video {
     display: block;
     width: 100%;
     height: 100%;
@@ -249,7 +244,8 @@
     transition: transform 0.9s var(--work-ease);
 }
 
-.wd-site:hover .wd-site-frame img {
+.wd-site:hover .wd-site-frame img,
+.wd-site:hover .wd-site-frame video {
     transform: scale(1.03);
 }
 

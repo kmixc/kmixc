@@ -37,7 +37,7 @@
 /* ── The home page's section around it ── */
 
 .home-clients {
-    padding: clamp(96px, 10vw, 150px) clamp(16px, 2.8vw, 40px) clamp(110px, 11vw, 160px);
+    padding: clamp(96px, 10vw, 150px) clamp(20px, 2.8vw, 40px) clamp(110px, 11vw, 160px);
     background: #111;
     color: #F7F5F0;
     font-family: "Inter Tight", sans-serif;

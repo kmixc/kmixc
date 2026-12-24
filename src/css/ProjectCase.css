@@ -8,7 +8,7 @@
     --case-ink: #F7F5F0;
     --case-muted: rgba(247, 245, 240, 0.62);
     --case-rule: rgba(247, 245, 240, 0.12);
-    --case-pad: clamp(16px, 2.8vw, 40px);
+    --case-pad: clamp(20px, 2.8vw, 40px);
     --case-ease: cubic-bezier(0.16, 1, 0.3, 1);
     padding: clamp(96px, 10vw, 150px) var(--case-pad) clamp(96px, 10vw, 150px);
     background: var(--case-bg);

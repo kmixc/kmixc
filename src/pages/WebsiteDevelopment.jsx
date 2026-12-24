@@ -12,8 +12,12 @@ import CGRThumb from '../img/web_dev/cgr_thumb.png';
 import AftrmrktThumb from '../img/web_dev/aftrmrkt_thumb.png';
 import CedoniaThumb from '../img/web_dev/cedonia_thumb.png';
 
+// SITE TOURS
+import CedoniaTour from '../img/web_dev/cedonia_tour.mp4';
+
 // COMPONENTS
 import Footer from '../components/Footer.jsx';
+import { useInViewPlayback } from '../components/useInViewPlayback';
 
 // GSAP
 import { gsap } from 'gsap';
@@ -64,9 +68,10 @@ const timelineSteps = [
 
 // Sites we've built, linking out to the live versions, newest first. Only the
 // ones marked `show` appear for now; the rest come back once they're refreshed.
-// With an odd number shown, the first runs full width.
+// With an odd number shown, the first runs full width. A `video` is a looping
+// scroll through the site, with the screenshot as its poster.
 const websites = [
-    { href: 'https://cedonia.vercel.app/', image: CedoniaThumb, title: 'Cedonia', category: 'CNC machining', show: true },
+    { href: 'https://cedonia.vercel.app/', image: CedoniaThumb, video: CedoniaTour, title: 'Cedonia', category: 'CNC machining', show: true },
     { href: 'https://www.aftrmrkt.club/', image: AftrmrktThumb, title: 'AFTRMRKT', category: 'Automotive culture' },
     { href: 'https://www.wolfflandscaping.ca/', image: WolffThumb, title: 'WOLFF', category: 'Landscape design', show: true },
     { href: 'https://millworx.vercel.app/', image: MillworxThumb, title: 'Millworx', category: 'Luxury millwork', show: true },
@@ -120,6 +125,13 @@ const whyPoints = [
         body: 'You work directly with the designer and developer. No account managers, no middlemen.',
     },
 ];
+
+function SiteTour({ src, poster }) {
+    const videoRef = useInViewPlayback();
+    return (
+        <video ref={videoRef} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />
+    );
+}
 
 // ─────────────────────────────────────────────
 // COMPONENT
@@ -300,7 +312,11 @@ export default function WebsiteDevelopment() {
                             >
                                 <a href={site.href} className="wd-site" target="_blank" rel="noopener noreferrer">
                                     <span className="wd-site-frame">
-                                        <img src={site.image} alt={`The ${site.title} website`} loading="lazy" decoding="async" />
+                                        {site.video ? (
+                                            <SiteTour src={site.video} poster={site.image} />
+                                        ) : (
+                                            <img src={site.image} alt={`The ${site.title} website`} loading="lazy" decoding="async" />
+                                        )}
                                     </span>
                                     <span className="wd-site-info">
                                         <span className="wd-site-title">{site.title}</span>

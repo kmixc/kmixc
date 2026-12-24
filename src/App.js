@@ -56,12 +56,13 @@ function App() {
 
   return (
     <>
-      {!isStandalone && <Navbar />}
+      {!isStandalone && <Navbar pathname={shown.pathname.replace(/(.)\/+$/, '$1')} />}
       <ScrollToTop pathname={shown.pathname} />
-      {/* On the standalone page this only follows the address, with no curtain. */}
+      {/* On the standalone page this only follows the address, with no curtain.
+          The contact card opens from an NFC tap, so it skips the opening. */}
       {isStandalone
         ? <FollowLocation location={location} shown={shown} onChange={setShown} />
-        : <PageTransition location={location} shown={shown} ready={ready} onCovered={setShown} />}
+        : <PageTransition location={location} shown={shown} ready={ready} onCovered={setShown} skipOpening={shown.pathname.startsWith('/contactcard')} />}
       <Suspense fallback={null}>
         <PageReady key={shown.pathname} pathname={shown.pathname} onReady={setReady} />
         <Routes location={shown}>

@@ -21,17 +21,21 @@ function fontReady() {
 //
 // `location` is where the visitor is going, `shown` is the page on screen, and
 // `ready` is the path of the last page that finished loading.
-export default function PageTransition({ location, shown, ready, onCovered }) {
+// With `skipOpening`, the first page shows as soon as it has loaded.
+export default function PageTransition({ location, shown, ready, onCovered, skipOpening = false }) {
     const rootRef = useRef(null);
     const signRef = useRef(null);
     const timeline = useRef(null);
     const phase = useRef('covered'); // covered | covering | open
-    const [opened, setOpened] = useState(false);
+    const quietStart = useRef(skipOpening);
+    const [opened, setOpened] = useState(skipOpening);
 
     // The opening
     useLayoutEffect(() => {
         coverPage();
         const sign = signRef.current;
+
+        if (quietStart.current) return undefined;
 
         if (reducedMotion()) {
             sign.style.visibility = 'visible';
@@ -105,6 +109,11 @@ export default function PageTransition({ location, shown, ready, onCovered }) {
         root.classList.remove('is-active');
         revealPage();
 
+        if (quietStart.current && !reducedMotion()) {
+            quietStart.current = false;
+            gsap.set([panel, signRef.current, accent], { yPercent: -100 });
+            return;
+        }
         if (reducedMotion()) {
             gsap.set([accent, panel, signRef.current], { autoAlpha: 0 });
             return;
