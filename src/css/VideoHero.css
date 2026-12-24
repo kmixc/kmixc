@@ -1,0 +1,85 @@
+/* ── Video hero (home and About) ──
+   A full-screen video under the Work page's split title (Work.css). */
+
+.video-hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--work-bg, #111);
+}
+
+.video-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.78);
+    opacity: 0;
+    transition: opacity 1s var(--work-ease);
+}
+
+.video-hero-video.is-loaded {
+    opacity: 1;
+}
+
+.video-hero-corner {
+    position: absolute;
+    z-index: 1;
+    top: clamp(130px, 22vh, 220px);
+    left: var(--work-pad);
+    max-width: 34ch;
+    animation: workRise 1.2s var(--work-ease) both;
+    animation-delay: calc(var(--intro-delay, 0s) + 0.4s);
+}
+
+/* The frame holds everything; plain heroes fill the screen. */
+.video-hero-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Framed: the video sits inset with rounded corners. */
+.video-hero.is-framed .video-hero-frame {
+    inset: clamp(10px, 1.4vw, 20px);
+    border-radius: 16px;
+    isolation: isolate;
+}
+
+@media (max-width: 560px) {
+    /* The frame narrows the hero, so the title steps down to keep two lines. */
+    .video-hero.is-framed .work-hero-title {
+        font-size: 15.5vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .video-hero {
+        height: 82svh;
+        min-height: 520px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-hero-corner {
+        animation: none;
+    }
+}
+
+/* Keeps the corner text readable over a bright sky. */
+.video-hero-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 45%;
+    background: linear-gradient(to bottom, rgba(17, 17, 17, 0.55), rgba(17, 17, 17, 0));
+    pointer-events: none;
+}
+
+.video-hero-corner {
+    z-index: 2;
+}

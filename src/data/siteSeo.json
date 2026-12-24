@@ -51,6 +51,12 @@
             "title": "Contact | Kmixc Studio",
             "description": "Tell us about your project. Email oliver@kmixc.com or send a message through the form, and we'll get back to you.",
             "llms": "Contact form and email (oliver@kmixc.com) for new projects."
+        },
+        {
+            "path": "/terms",
+            "title": "Terms & Privacy | Kmixc Studio",
+            "description": "The terms for using the Kmixc Studio website, what information we collect through our forms, how we use it, and how to have it corrected or deleted.",
+            "llms": "Website terms of use and privacy policy."
         }
     ],
     "noindex": ["/projects-old", "/contactcard"],

@@ -1,0 +1,7 @@
+/* Clips inside a Work-style bento tile (home and Visual Content). */
+.showcase-tile .work-item-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

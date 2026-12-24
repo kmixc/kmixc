@@ -9,14 +9,12 @@ import { faEnvelope, faGlobe, faPhone, faUserPlus } from '@fortawesome/free-soli
 import { faInstagram } from '@fortawesome/free-brands-svg-icons';
 
 //COMPONENTS
-import Preloader from '../components/Preloader';
 import Footer from '../components/Footer.jsx'
 
 export default function ContactCard() {
     return (
         <div>
             <div className="qr-card-wrapper">
-                <Preloader />
                 <div className="qr-card">
                     <section className="about">
                         <img

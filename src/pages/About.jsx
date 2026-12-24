@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import '../css/Work.css';
 import '../css/About.css';
 
@@ -8,16 +8,13 @@ import Headshot from '../img/team/headshot-min.jpg';
 import TeamFeatureImage from '../img/team/bts_2.jpg';
 
 //CLIENT LOGOS
-import { CLIENT_LOGOS, logoWidth } from '../data/clientLogos';
-import '../css/ClientLogos.css';
+import ClientLogos from '../components/ClientLogos.jsx';
+import VideoHero from '../components/VideoHero.jsx';
+import RevealFrame from '../components/RevealFrame.jsx';
 
 //COMPONENTS
-import Preloader from '../components/Preloader.jsx';
 import Footer from '../components/Footer.jsx';
 import ProjectCase from '../components/ProjectCase.jsx';
-
-// Time for the shared Preloader to clear before the hero title rises in.
-const INTRO_DELAY = 2.3;
 
 const SOCIALS = [
     { label: 'Instagram', href: 'https://instagram.com/kmixcvisuals' },
@@ -25,57 +22,10 @@ const SOCIALS = [
     { label: 'YouTube', href: 'https://www.youtube.com/@kmixc' },
 ];
 
-// A frame that opens as it scrolls into view, like the Featured films on the
-// Work page.
-function RevealFrame({ src, alt, className = '' }) {
-    const ref = useRef(null);
-
-    useEffect(() => {
-        const frame = ref.current;
-        if (!frame) return;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                frame.classList.add('is-in');
-                observer.disconnect();
-            }
-        }, { threshold: 0.2 });
-        observer.observe(frame);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <figure ref={ref} className={`about-frame ${className}`.trim()}>
-            <img src={src} alt={alt} loading="lazy" decoding="async" />
-        </figure>
-    );
-}
-
 export default function About() {
-    const [videoLoaded, setVideoLoaded] = useState(false);
-
     return (
         <div className='work-page about-page'>
-            <Preloader />
-
-            <section className="about-hero" data-navbar-theme="light" style={{ '--intro-delay': `${INTRO_DELAY}s` }}>
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    aria-hidden="true"
-                    className={`about-hero-video${videoLoaded ? ' is-loaded' : ''}`}
-                    onLoadedData={() => setVideoLoaded(true)}
-                >
-                    <source src={Video} type="video/mp4" />
-                </video>
-                <div className="work-hero-shade" />
-                <h1 className="work-hero-title">
-                    <span className="work-hero-word"><span>About</span></span>
-                    <span className="work-hero-line" aria-hidden="true" />
-                    <span className="work-hero-word"><span>the studio</span></span>
-                </h1>
-            </section>
+            <VideoHero src={Video} words={["About", "the studio"]} />
 
             <section className="about-founder" data-navbar-theme="light">
                 <RevealFrame src={Headshot} alt="Oliver Kmiec" className="about-founder-frame" />
@@ -112,19 +62,7 @@ export default function About() {
 
             <section className="about-clients" data-navbar-theme="light" aria-labelledby="about-clients-title">
                 <h2 id="about-clients-title">Who we've worked with</h2>
-                <ul className="about-clients-grid">
-                    {CLIENT_LOGOS.map((logo) => (
-                        <li key={logo.name}>
-                            <img
-                                src={logo.src}
-                                alt={logo.name}
-                                className="client-logo"
-                                style={{ '--w': logoWidth(logo.aspect) }}
-                                loading="lazy"
-                            />
-                        </li>
-                    ))}
-                </ul>
+                <ClientLogos />
             </section>
 
             <Footer dark />

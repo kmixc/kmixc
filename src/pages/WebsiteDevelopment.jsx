@@ -13,7 +13,6 @@ import AftrmrktThumb from '../img/web_dev/aftrmrkt_thumb.png';
 import CedoniaThumb from '../img/web_dev/cedonia_thumb.png';
 
 // COMPONENTS
-import Preloader from '../components/Preloader.jsx';
 import Footer from '../components/Footer.jsx';
 
 // GSAP
@@ -77,8 +76,8 @@ const websites = [
 
 const SHOWN_SITES = websites.filter((site) => site.show);
 
-// Time for the shared Preloader to clear before the hero title rises in.
-const INTRO_DELAY = 2.3;
+// A beat after the page is revealed (PageTransition.jsx) before the title rises.
+const INTRO_DELAY = 0.2;
 
 const services = [
     {
@@ -224,8 +223,6 @@ export default function WebsiteDevelopment() {
 
     return (
         <div className="webdev-page">
-            <Preloader />
-
             <div className="work-page sp-page wd-body">
                 <section className="wd-hero" data-navbar-theme="light" style={{ '--intro-delay': `${INTRO_DELAY}s` }}>
                     <p className="wd-hero-lede">

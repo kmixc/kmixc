@@ -15,11 +15,6 @@ import CGRVideo from '../img/videos/cgr_video_2.mp4'
 import PYCVideo from '../img/videos/pyc_video.mp4'
 import NBOVideo from '../img/videos/nbo_video.mp4'
 
-import PycLogo from '../img/client_logos/pyc_logo.png'
-import FPLogo from '../img/client_logos/facilityplus_logo.png'
-import MillworxLogo from '../img/client_logos/millworx_logo.png'
-import CGRLogo from '../img/client_logos/customglassrailings_logo.png'
-import NBOLogo from '../img/client_logos/NBO_logo.png'
 
 export default function ProjectsMarquee() {
     const projects = [
@@ -27,51 +22,41 @@ export default function ProjectsMarquee() {
             href: "/projects/custom-glass-railings",
             image: CGR,
             video: CGRVideo,
-            logo: CGRLogo,
             alt: "Custom Glass Railings",
             title: "Custom Glass Railings",
-            tagline: "Precision, reframed.",
-            category: "Commercial Feature"
+            category: "Commercial feature"
         },
         {
             href: "/projects/millworx",
             image: CompanyShowcase,
             video: MillworxVideo,
-            logo: MillworxLogo,
             alt: "Millworx",
             title: "Millworx",
-            tagline: "Built with detail.",
-            category: "Brand Story"
+            category: "Brand story"
         },
         {
             href: "/projects/national-bank-open",
             image: NBO,
             video: NBOVideo,
-            logo: NBOLogo,
             alt: "National Bank Open",
             title: "National Bank Open",
-            tagline: "Energy, under lights.",
-            category: "Event Coverage"
+            category: "Event coverage"
         },
         {
             href: "/projects/facility-plus",
             image: EventThree,
             video: FPVideo,
-            logo: FPLogo,
             alt: "Facility Plus",
             title: "Facility Plus",
-            tagline: "Systems in motion.",
-            category: "Service Showcase"
+            category: "Service showcase"
         },
         {
             href: "/projects/power-yoga-canada",
             image: EventTwo,
             video: PYCVideo,
-            logo: PycLogo,
             alt: "Power Yoga Canada",
             title: "Power Yoga Canada",
-            tagline: "Movement, sharpened.",
-            category: "Performance Campaign"
+            category: "Performance campaign"
         }
     ];
 
@@ -176,8 +161,9 @@ export default function ProjectsMarquee() {
                             <div className="pm-scrim"></div>
 
                             <div className='pm-content'>
-                                <img className='pm-content-logo' src={project.logo} alt={`${project.alt} logo`} />
-                                <span className='pm-link'>View Project</span>
+                                <h3 className='pm-title'>{project.title}</h3>
+                                <span className='pm-meta'>{project.category}</span>
+                                <span className='pm-link'>View project <span aria-hidden='true'>→</span></span>
                             </div>
                         </a>
                     );

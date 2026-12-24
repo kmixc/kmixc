@@ -33,7 +33,6 @@ import StarcommVideo from '../img/videos/starcomm_video.mp4'
 import ShipZachVideo from '../img/videos/shipzach_video.mp4'
 
 //COMPONENTS
-import Preloader from '../components/Preloader';
 import Footer from '../components/Footer.jsx'
 import WorkHero, { prefersReducedMotion } from '../components/WorkHero.jsx'
 
@@ -316,7 +315,6 @@ export default function Work() {
 
     return (
         <div className='work-page'>
-            <Preloader />
             <WorkHero />
 
             <section className="best-work" data-navbar-theme="light">

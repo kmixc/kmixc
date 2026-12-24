@@ -1,0 +1,156 @@
+/* ── Home ──
+   Built from the Work page's parts (Work.css, ServiceSections.css):
+   video hero, section heads, bento grid, framed photo and a closing card. */
+
+.home-hero-lede {
+    margin: 0 0 18px;
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--work-ink);
+}
+
+.home-hero-link,
+.home-foot-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--work-ink);
+}
+
+.home-hero-link {
+    font-size: 16px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(247, 245, 240, 0.4);
+    transition: border-color 0.4s var(--work-ease);
+}
+
+.home-hero-link:hover {
+    border-color: var(--work-accent);
+}
+
+.home-hero-link span,
+.home-foot-link span {
+    transition: transform 0.4s var(--work-ease);
+}
+
+.home-hero-link:hover span,
+.home-foot-link:hover span {
+    transform: translateX(6px);
+}
+
+/* Colour rhythm: cream around the hero and behind the logos and story,
+   gray for the carousel, dark for the case study and closing card. */
+
+.home-page .video-hero {
+    background: #F7F5F0;
+}
+
+.home-page .is-light {
+    --work-ink: #111;
+    --work-muted: rgba(17, 17, 17, 0.6);
+    --work-rule: rgba(17, 17, 17, 0.12);
+    background: #F7F5F0;
+    color: #111;
+}
+
+.home-clients.is-light .home-clients-head {
+    border-bottom-color: rgba(17, 17, 17, 0.12);
+}
+
+.home-clients.is-light .home-clients-head h2 {
+    color: #111;
+}
+
+.home-clients.is-light .home-clients-head p {
+    color: rgba(17, 17, 17, 0.6);
+}
+
+.home-clients.is-light .client-grid img.client-logo {
+    filter: brightness(0);
+    opacity: 0.75;
+}
+
+.home-clients.is-light .client-grid li:hover img {
+    opacity: 1;
+}
+
+/* Selected work: the project carousel (ProjectMarquee.css) */
+
+.projects-section-home {
+    padding: clamp(96px, 10vw, 150px) 0;
+    background: #181818;
+}
+
+.projects-section-home .best-work-head {
+    margin: 0 var(--work-pad) clamp(28px, 3.4vw, 48px);
+}
+
+.projects-section-home .best-work-head p {
+    font-weight: 400;
+}
+
+.projects-section-home .best-work-head a {
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--work-ink);
+    border-bottom: 1px solid rgba(247, 245, 240, 0.4);
+    transition: border-color 0.4s var(--work-ease);
+}
+
+.projects-section-home .best-work-head a:hover {
+    border-color: var(--work-accent);
+}
+
+.home-story .best-work-head p {
+    font-weight: 400;
+}
+
+/* Story */
+
+.home-story {
+    padding: clamp(96px, 10vw, 150px) var(--work-pad) clamp(96px, 10vw, 150px);
+}
+
+.home-story .best-work-head h2 {
+    max-width: 9em;
+}
+
+.home-story .best-work-head p {
+    max-width: 480px;
+}
+
+.home-story-frame {
+    height: clamp(420px, 56vw, 820px);
+}
+
+.home-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(20px, 2vw, 28px);
+}
+
+.home-foot-link {
+    font-size: clamp(20px, 1.7vw, 26px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+/* Closing card */
+
+.home-cta-wrap {
+    padding-top: 0;
+}
+
+@media (max-width: 768px) {
+    .projects-section-home {
+        padding: 72px 0;
+    }
+
+    .home-story-frame {
+        height: 120vw;
+    }
+}

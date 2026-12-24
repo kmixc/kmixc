@@ -1,5 +1,5 @@
 import './App.css';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 //COMPONENTS
@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop.jsx'
 import PageTransition from './components/PageTransition';
 import { useRouteMeta } from './components/usePageMeta';
+import { useInternalLinks } from './components/useInternalLinks';
 
 //PAGES
 const Home = lazy(() => import('./pages/home.jsx'));
@@ -22,23 +23,48 @@ const VisualContent = lazy(() => import('./pages/VisualContent.jsx'));
 const SocialMedia = lazy(() => import('./pages/SocialMedia.jsx'));
 const Work = lazy(() => import('./pages/Work.jsx'));
 const PortraitStudio = lazy(() => import('./pages/PortraitStudio.jsx'));
+const Terms = lazy(() => import('./pages/Terms.jsx'));
 const Redirect = lazy(() => import('./components/redirect.jsx'));
 
 // Standalone-brand pages render without the main site's navbar and page transition
 const STANDALONE_PATHS = ['/portraitstudio'];
 
+const isStandalonePath = (pathname) => STANDALONE_PATHS.includes(pathname.replace(/\/+$/, ''));
+
+// Mounts beside the page inside Suspense, so it only reports once the page's
+// code has loaded and it's on screen.
+function PageReady({ pathname, onReady }) {
+  useLayoutEffect(() => onReady(pathname), [pathname, onReady]);
+  return null;
+}
+
+function FollowLocation({ location, shown, onChange }) {
+  useLayoutEffect(() => {
+    if (location !== shown) onChange(location);
+  }, [location, shown, onChange]);
+  return null;
+}
+
 function App() {
-  const { pathname } = useLocation();
-  const isStandalone = STANDALONE_PATHS.includes(pathname.replace(/\/+$/, ''));
-  useRouteMeta(pathname);
+  const location = useLocation();
+  // The page on screen. It trails `location` while the curtain closes over it.
+  const [shown, setShown] = useState(location);
+  const [ready, setReady] = useState(null);
+  const isStandalone = isStandalonePath(shown.pathname);
+  useRouteMeta(shown.pathname);
+  useInternalLinks();
 
   return (
     <>
       {!isStandalone && <Navbar />}
-      <ScrollToTop />
-      {!isStandalone && <PageTransition />}
+      <ScrollToTop pathname={shown.pathname} />
+      {/* On the standalone page this only follows the address, with no curtain. */}
+      {isStandalone
+        ? <FollowLocation location={location} shown={shown} onChange={setShown} />
+        : <PageTransition location={location} shown={shown} ready={ready} onCovered={setShown} />}
       <Suspense fallback={null}>
-        <Routes>
+        <PageReady key={shown.pathname} pathname={shown.pathname} onReady={setReady} />
+        <Routes location={shown}>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<About />} />
           <Route path='/projects' element={<Work />} />
@@ -53,6 +79,8 @@ function App() {
           <Route path='/website-development' element={<WebsiteDevelopment />} />
           <Route path='/work' element={<Navigate to='/projects' replace />} />
           <Route path='/portraitstudio' element={<PortraitStudio />} />
+          <Route path='/terms' element={<Terms />} />
+          <Route path='/privacy' element={<Navigate to='/terms#privacy' replace />} />
           <Route path='/dist/redirect.html' element={<Redirect />} />
           <Route path='*' element={<NotFound />} />
         </Routes>

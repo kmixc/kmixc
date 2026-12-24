@@ -34,7 +34,6 @@ import FinkleLogo from '../img/client_logos/finkle_logo.png'
 import RWBCover from '../img/client_imgs/rwb_cover.jpg'
 
 //COMPONENTS
-import Preloader from '../components/Preloader';
 import Footer from '../components/Footer.jsx'
 
 const projectsData = [
@@ -70,7 +69,6 @@ const handleMouseLeave = (e) => {
 export default function Projects() {
     return (
         <div className='projects-page projects-standalone'>
-            <Preloader />
             <div className='projects-section'>
                 <section className="projects">
                     <div className="projects-grid">

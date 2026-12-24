@@ -3,7 +3,6 @@ import { useParams, Link } from "react-router-dom";
 import projectsData from "../data/projects.json";
 import { allProjects, categoryLabel, getNextProject } from "../data/workProjects";
 import "../css/ProjectDetail.css";
-import Preloader from "../components/Preloader";
 import Footer from "../components/Footer";
 import { usePageMeta, SITE_NAME } from "../components/usePageMeta";
 
@@ -129,8 +128,6 @@ const ProjectDetail = () => {
 
     return (
         <div className="pd" data-navbar-theme="light">
-            <Preloader />
-
             <header className="pd-head">
                 <p className="pd-kicker">{label}</p>
                 <h1 className="pd-title">{project.title}</h1>

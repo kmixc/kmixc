@@ -3,61 +3,6 @@
    and hero title this page borrows): dark, Inter Tight, pictures in frames
    that open as they arrive. */
 
-/* ── Hero: the showreel, with the Work page's split title ── */
-
-.about-hero {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-    min-height: 600px;
-    overflow: hidden;
-    background: var(--work-bg);
-}
-
-.about-hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.78);
-    opacity: 0;
-    transition: opacity 1s var(--work-ease);
-}
-
-.about-hero-video.is-loaded {
-    opacity: 1;
-}
-
-/* ── Frames that open on arrival ── */
-
-.about-frame {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 4px;
-    background: #1c1c1c;
-    clip-path: inset(12% 0 0 0 round 4px);
-    transition: clip-path 1.4s var(--work-ease);
-}
-
-.about-frame.is-in {
-    clip-path: inset(0 0 0 0 round 4px);
-}
-
-.about-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.08);
-    transition: transform 1.8s var(--work-ease);
-}
-
-.about-frame.is-in img {
-    transform: scale(1);
-}
-
 /* ── Founder ── */
 
 .about-founder {
@@ -182,31 +127,6 @@
     color: var(--work-ink);
 }
 
-.about-clients-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: clamp(36px, 4vw, 64px) clamp(24px, 3vw, 48px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.about-clients-grid li {
-    display: grid;
-    place-items: center;
-    min-height: 64px;
-}
-
-.about-clients-grid img {
-    filter: brightness(0) invert(1);
-    opacity: 0.8;
-    transition: opacity 0.4s var(--work-ease);
-}
-
-.about-clients-grid li:hover img {
-    opacity: 1;
-}
-
 /* The home page's project section sits flush with this page's padding. */
 .about-page .home-case {
     padding-top: clamp(110px, 11vw, 170px);
@@ -214,18 +134,7 @@
 
 /* ── Responsive ── */
 
-@media (max-width: 1024px) {
-    .about-clients-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
-    .about-hero {
-        height: 82svh;
-        min-height: 520px;
-    }
-
     .about-founder {
         grid-template-columns: 1fr;
     }
@@ -241,17 +150,5 @@
 
     .about-foot {
         justify-content: flex-start;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .about-frame {
-        clip-path: none;
-        transition: none;
-    }
-
-    .about-frame img {
-        transform: none;
-        transition: none;
     }
 }

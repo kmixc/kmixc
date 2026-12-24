@@ -5,7 +5,6 @@ import Marquee from "react-fast-marquee";
 
 //IMAGES & VIDEO
 //COMPONENTS
-import Preloader from '../components/Preloader.jsx'
 import Footer from "../components/Footer.jsx";
 
 
@@ -53,7 +52,6 @@ export default function Services() {
 
     return (
         <div className="services-page">
-            <Preloader />
             <div className="services-intro">
                 <p>Step into a world of creative possibilities. Our agency offers a range of services designed to elevate your brand and engage your audience. From captivating visuals to immersive storytelling, we specialize in crafting solutions that make an impact. Explore our services and let us bring your vision to life.                </p>
             </div>

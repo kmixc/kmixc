@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import '../css/Work.css';
 import '../css/ServiceSections.css';
 import '../css/VisualContent.css';
-import Preloader from '../components/Preloader.jsx';
+import { whenRevealed } from '../components/pageReveal';
 import Footer from '../components/Footer.jsx';
+import ShowcaseTile from '../components/ShowcaseTile.jsx';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -76,44 +77,12 @@ function renderSplitWord(text, className = '') {
     );
 }
 
-function ShowcaseTile({ item, index }) {
-    const videoRef = useRef(null);
-
-    // Clips play only while they're on screen.
-    useEffect(() => {
-        const video = videoRef.current;
-        if (!video) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) video.play().catch(() => { });
-            else video.pause();
-        }, { threshold: 0.25 });
-        observer.observe(video);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <a href={item.route} className={`work-item ${item.size || ''}`.trim()} style={{ '--i': index }}>
-            <div className="work-item-media">
-                {item.type === 'video' ? (
-                    <video ref={videoRef} src={item.src} muted loop playsInline preload="metadata" aria-hidden="true" />
-                ) : (
-                    <img src={item.src} alt={item.title} loading="lazy" decoding="async" />
-                )}
-            </div>
-            <div className="work-item-info">
-                <h3>{item.title}</h3>
-                <span>{item.type === 'video' ? 'Video' : 'Photo'}</span>
-            </div>
-        </a>
-    );
-}
-
 export default function VisualContent() {
     const pageRef = useRef(null);
     const [videoLoaded, setVideoLoaded] = useState(false);
 
     useEffect(() => {
+        let cancelIntro = () => { };
         const ctx = gsap.context(() => {
             const heroChars = gsap.utils.toArray('.vc-hero__char');
             const heroEyebrows = gsap.utils.toArray('.vc-hero__eyebrow');
@@ -124,7 +93,7 @@ export default function VisualContent() {
                 gsap.set(heroEyebrows, { y: 18, opacity: 0 });
                 gsap.set(heroLead, { y: 28, opacity: 0 });
 
-                gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 2.15 })
+                const intro = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.25, paused: true })
                     .to(heroChars, {
                         yPercent: 0,
                         duration: 0.92,
@@ -141,18 +110,18 @@ export default function VisualContent() {
                         opacity: 1,
                         duration: 0.65,
                     }, 0.35);
+                cancelIntro = whenRevealed(() => intro.play());
             }
         }, pageRef);
 
         return () => {
+            cancelIntro();
             ctx.revert();
         };
     }, []);
 
     return (
         <div className="visual-page" ref={pageRef}>
-            <Preloader />
-
             <section className="vc-hero" data-navbar-theme="light">
                 <div className="vc-hero__media-wrap">
                     <div className={`vc-hero__video-mask ${videoLoaded ? 'is-loaded' : ''}`}>

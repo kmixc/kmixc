@@ -1,126 +1,68 @@
-import React, { useState } from 'react';
+import React from 'react';
+import '../css/Work.css';
+import '../css/ServiceSections.css';
+import '../css/Home.css';
 
-//VIDEOS
-import Video from '../img/backgrounds/Website_Banner_2026.mp4'
+// VIDEOS
+import Video from '../img/backgrounds/Website_Banner_2026.mp4';
 
-//COMPONENTS
-import ProjectsMarquee from '../components/projectsMarquee.jsx'
-import Footer from '../components/Footer.jsx'
-import Preloader from '../components/Preloader.jsx';
+// IMAGE
+import TeamFeatureImage from '../img/team/bts_1.jpg';
+
+// COMPONENTS
+import VideoHero from '../components/VideoHero.jsx';
+import ClientLogos from '../components/ClientLogos.jsx';
+import ProjectsMarquee from '../components/projectsMarquee.jsx';
+import RevealFrame from '../components/RevealFrame.jsx';
 import ProjectCase from '../components/ProjectCase.jsx';
+import Footer from '../components/Footer.jsx';
 
-//IMAGES
-import TeamFeatureImage from '../img/team/bts_1.jpg'
+const Home = () => (
+    <div className="work-page sp-page home-page">
+        <VideoHero src={Video} words={['Made', 'to perform']} framed>
+            <p className="home-hero-lede">Video, photography and websites. Based in the GTA, working wherever the project is.</p>
+            <a href="/contact" className="home-hero-link">Start a project <span aria-hidden="true">→</span></a>
+        </VideoHero>
 
-//CLIENT LOGOS
-import { CLIENT_LOGOS, logoWidth } from '../data/clientLogos';
-import '../css/ClientLogos.css';
-
-const Home = () => {
-    const [videoLoaded, setVideoLoaded] = useState(false);
-
-    return (
-        <div>
-            <Preloader />
-            <div className="home">
-                <div className="hero-section" data-navbar-theme="light">
-
-                    {!videoLoaded && <div className="banner-placeholder"></div>}
-
-                    {/* Video Element */}
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className={`background-video ${videoLoaded ? "loaded" : ""}`}
-                        onLoadedData={() => setVideoLoaded(true)}
-                    >
-                        <source src={Video} type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
-
-                    <div className="banner-overlay"></div>
-                    <div className="hero-text">
-                        <h1 className='hero-title'>
-                            VISUALS THAT MOVE BRANDS FORWARD
-                        </h1>
-                        <h2 className='hero-subtitle'>Made to <span className='hero-font-change'>perform</span>.</h2>
-                        <a href="/contact" className="hero-button">Let's Create</a>
-                    </div>
-                </div>
+        <section className="home-clients is-light" data-navbar-theme="dark" aria-labelledby="home-clients-title">
+            <div className="home-clients-head">
+                <h2 id="home-clients-title">Brands we've worked with</h2>
+                <p>From lululemon and the National Bank Open to local gyms, studios, clinics and builders.</p>
             </div>
+            <ClientLogos />
+        </section>
 
-            <div className="trusted-section" data-navbar-theme="dark">
-                <p className="trusted-statement">
-                    Crafting meaningful visual stories through thoughtful strategy and creative execution.</p>
-
-                <p className="trusted-label">SUPPORTED BY</p>
-
-                <div className="trusted-logos">
-                    {CLIENT_LOGOS.map((logo) => (
-                        <img
-                            key={logo.name}
-                            src={logo.src}
-                            alt={logo.name}
-                            className="client-logo"
-                            style={{ '--w': logoWidth(logo.aspect) }}
-                            loading="lazy"
-                        />
-                    ))}
-                </div>
+        <section className="projects-section-home" data-navbar-theme="light" aria-labelledby="home-work-title">
+            <div className="best-work-head">
+                <h2 id="home-work-title">Selected work</h2>
+                <p>Brand films, event coverage and campaigns, shot and cut by the same small team. <a href="/projects">All projects <span aria-hidden="true">→</span></a></p>
             </div>
+            <ProjectsMarquee />
+        </section>
 
-            <div className="projects-section-home" data-navbar-theme="light">
-                <ProjectsMarquee></ProjectsMarquee>
+        <section className="home-story is-light" data-navbar-theme="dark" aria-labelledby="home-story-title">
+            <div className="best-work-head">
+                <h2 id="home-story-title">Founded by filmmakers. Driven by story.</h2>
+                <p>We blend production instincts with marketing strategy to make work that feels intentional and cinematic, and that moves brands forward.</p>
             </div>
-
-            <section className="home-story-section" data-navbar-theme="light">
-                <div className="home-story-media">
-                    <img src={TeamFeatureImage} alt="Kmixc Visuals founders on set" loading="lazy" />
-                </div>
-
-                <div className="home-story-content">
-                    <p className="home-story-kicker">About Kmixc</p>
-                    <h2>
-                        Founded by <span>filmmakers</span>.<br />
-                        Driven by <span>story</span>.
-                    </h2>
-                    <p className="home-story-copy">
-                        We blend production instincts with marketing strategy to create visual work that feels intentional, cinematic, and built to move brands forward.
-                    </p>
-                    <a href="/about" className="hero-button home-story-button">About Us</a>
-                </div>
-            </section>
-
-            <ProjectCase />
-
-
-            <div className="contact-section" data-navbar-theme="light">
-                {/* Background Image */}
-                <div className="contact-image"></div>
-
-                {/* Dark Overlay */}
-                <div className="contact-overlay"></div>
-
-                {/* Content */}
-                <div className="content">
-                    <h2>&emsp;&emsp;UNLOCK VISUALS THAT<br />ELEVATE YOUR BRAND</h2>
-                    <div className='content-text'>
-                        <p>
-                            Have a project in mind? We’re here to help bring your vision to life with high-quality videography, photography, and marketing solutions tailored to your brand. Whether you’re looking to elevate your business or create something truly unique, let’s make it happen. Get in touch today and let’s get started!
-                        </p>
-
-                        <a href="/contact" className="contact-button">
-                            BOOK A CONSULT
-                        </a>
-                    </div>
-                </div>
+            <RevealFrame src={TeamFeatureImage} alt="Kmixc Visuals founders on set" className="home-story-frame" />
+            <div className="home-foot">
+                <a href="/about" className="home-foot-link">About the studio <span aria-hidden="true">→</span></a>
             </div>
+        </section>
 
-            <Footer></Footer>
-        </div >
-    )
-}
+        <ProjectCase />
+
+        <section className="sp-section home-cta-wrap" data-navbar-theme="light">
+            <a href="/contact" className="sp-cta">
+                <h2>Have a project in mind?</h2>
+                <p>Tell us what you're making and where it needs to show up. We'll plan the video, photos or site around it.</p>
+                <span className="sp-cta-link">Book a consult <span aria-hidden="true">→</span></span>
+            </a>
+        </section>
+
+        <Footer />
+    </div>
+);
 
 export default Home;

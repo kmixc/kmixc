@@ -115,7 +115,9 @@
 .work-hero-word {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em;
+    /* Tight tracking pulls the last letter past its box; keep it unclipped. */
+    padding: 0 0.06em 0.06em 0;
+    margin-right: -0.06em;
 }
 
 .work-hero-word > span {

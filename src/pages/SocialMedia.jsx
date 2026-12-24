@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import '../css/WebsiteDevelopment.css';
 import '../css/SocialMedia.css';
-import Preloader from '../components/Preloader.jsx';
+import { whenRevealed } from '../components/pageReveal';
 import Footer from '../components/Footer.jsx';
 import { gsap } from 'gsap';
 
@@ -61,6 +61,7 @@ export default function SocialMedia() {
     useEffect(() => {
         let removeHeroPointerHandlers = null;
 
+        let cancelIntro = () => { };
         const ctx = gsap.context(() => {
             const heroChars = gsap.utils.toArray('.webdev-hero__char');
             const heroEyebrows = gsap.utils.toArray('.webdev-hero__eyebrow');
@@ -72,7 +73,7 @@ export default function SocialMedia() {
                 gsap.set(heroChars, { yPercent: 110, opacity: 1 });
                 gsap.set(heroEyebrows, { y: 18, opacity: 0 });
 
-                gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 2.15 })
+                const intro = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.25, paused: true })
                     .to(heroChars, {
                         yPercent: 0,
                         duration: 0.92,
@@ -84,6 +85,7 @@ export default function SocialMedia() {
                         duration: 0.45,
                         stagger: 0.06,
                     }, 0.16);
+                cancelIntro = whenRevealed(() => intro.play());
             }
 
             if (heroStage && heroGlowOne && heroGlowTwo) {
@@ -124,14 +126,13 @@ export default function SocialMedia() {
             if (removeHeroPointerHandlers) {
                 removeHeroPointerHandlers();
             }
+            cancelIntro();
             ctx.revert();
         };
     }, []);
 
     return (
         <div className="webdev-page social-media-page">
-            <Preloader />
-
             <div className="hero-stage">
                 <div className="hero-grid-wrap">
                     <div className="hero-cell--main">

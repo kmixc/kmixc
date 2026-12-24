@@ -280,10 +280,3 @@
     margin-right: var(--work-pad);
     margin-bottom: 0;
 }
-
-.vc-grid .work-item-media video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}

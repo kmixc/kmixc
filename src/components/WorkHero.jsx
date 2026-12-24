@@ -67,8 +67,8 @@ const HERO_ROWS = [
 ];
 const TILE_RATIOS = [1, 1.55, 1.2, 0.8, 1.78, 1.3];
 
-// Time for the shared Preloader to clear before the hero title rises in.
-const INTRO_DELAY = 2.3;
+// A beat after the page is revealed (PageTransition.jsx) before the title rises.
+const INTRO_DELAY = 0.2;
 
 export function prefersReducedMotion() {
     return typeof window !== "undefined"

@@ -1,14 +1,13 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLayoutEffect } from "react";
 
-const ScrollToTop = () => {
-    const { pathname } = useLocation();
-
-    useEffect(() => {
-        window.scrollTo(0, 0); // Scroll to top when route changes
+// Starts each new page at the top. Instant, because the site scrolls smoothly
+// by default and the new page would otherwise arrive mid-scroll.
+const ScrollToTop = ({ pathname }) => {
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, [pathname]);
 
-    return null; // No UI, just functionality
+    return null;
 };
 
 export default ScrollToTop;

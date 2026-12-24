@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../css/Work.css'
 import '../css/NotFound.css'
 
-import Preloader from '../components/Preloader';
 import WorkHero, { prefersReducedMotion } from '../components/WorkHero.jsx';
 import Footer from '../components/Footer.jsx'
 import { usePageMeta, SITE_NAME } from '../components/usePageMeta';
@@ -54,7 +53,6 @@ export default function NotFound() {
 
     return (
         <div ref={pageRef} className='work-page not-found-page'>
-            <Preloader />
             <WorkHero words={["Page", "not found"]} />
 
             <section ref={sheetRef} className="not-found-sheet" data-navbar-theme="light" aria-label="Where to go instead">

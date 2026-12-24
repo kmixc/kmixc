@@ -148,6 +148,7 @@ export default function Navbar() {
         requestThemeUpdate();
         window.addEventListener("scroll", requestThemeUpdate, { passive: true });
         window.addEventListener("resize", requestThemeUpdate);
+        window.addEventListener("page-revealed", requestThemeUpdate);
 
         const bodyObserver = new MutationObserver(requestThemeUpdate);
         bodyObserver.observe(document.body, { childList: true, subtree: true });
@@ -155,6 +156,7 @@ export default function Navbar() {
         return () => {
             window.removeEventListener("scroll", requestThemeUpdate);
             window.removeEventListener("resize", requestThemeUpdate);
+            window.removeEventListener("page-revealed", requestThemeUpdate);
             bodyObserver.disconnect();
 
             if (frameId !== null) {
